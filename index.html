@@ -100,13 +100,13 @@ h3.sb-h{margin:0}
 <div class="sb-ctl" style="margin-top:10px"><select class="dash-select sb-gender" aria-label="Women or men"><option value="Women">Women</option><option value="Men">Men</option></select></div>
 </header>
 
-<details class="sb-card sb-det" id="standings-card" data-embeddable><summary class="sb-sum"><span class="sb-h">World Cup standings</span></summary>
+<details class="sb-card sb-det" id="standings-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">World Cup standings</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">IBU World Cup points from the races in this dashboard: 90, 75, 65, 55, 50, 45, 41, 37, 34, 31 for places 1–10, then 30 down to 1 for 40th. Equal points are split by best placings. After the 6 races so far these match the IBU’s official total score exactly; races not added here are not counted.</div></div></div>
 <div class="sb-tw" data-draw="standTable" data-source="standings points">—</div>
 </div></details>
 
-<details class="sb-card sb-det" id="cumulative-card" data-embeddable><summary class="sb-sum"><span class="sb-h">How the points built up</span></summary>
+<details class="sb-card sb-det" id="cumulative-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">How the points built up</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">Cumulative points after each race for the current top 10.</div></div></div>
 <div class="sb-chart" data-draw="cumChart" data-source="standings">—</div>
@@ -167,7 +167,7 @@ h3.sb-h{margin:0}
 </section>
 </div></details>
 
-<details class="sb-det sb-grp" id="races-group"><summary class="sb-sum"><span class="sb-h2">Locations and races</span></summary>
+<details class="sb-det sb-grp" id="races-group" open><summary class="sb-sum"><span class="sb-h2">Locations and races</span></summary>
 <div class="sb-body">
 <section id="locations">
 <p class="sb-s">Pick a race to see it in detail below.</p>
@@ -180,21 +180,21 @@ h3.sb-h{margin:0}
 <p class="sb-s" data-draw="raceLede" style="margin:0 0 var(--cds-gap-md)">—</p>
 <div class="sb" style="gap:var(--cds-gap-lg)">
 
-<details class="sb-card sb-det" id="bump-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Position after every shooting</span></summary>
+<details class="sb-card sb-det" id="bump-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Position after every shooting</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">Official positions from the IBU analysis. Red dots are misses at that shooting. Switch to “Ski rank” to rank everyone on course time so far (skiing only: no range, no penalties).</div></div>
 <div class="sb-ctl"><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select><select class="dash-select sb-mode" aria-label="What to rank"><option value="pos">Race position</option><option value="ski">Ski rank (course time)</option></select></div></div>
 <div class="sb-chart" data-draw="bump">—</div>
 </div></details>
 
-<details class="sb-card sb-det" id="range-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Range and shooting rank at every stop</span></summary>
+<details class="sb-card sb-det" id="range-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Range and shooting rank at every stop</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">Rank among all finishers at each shooting, then on the total. Range time is entering to leaving the range; shooting time is time on the mat; range + penalties adds penalty loops (or penalty minutes in an individual).</div></div>
 <div class="sb-ctl"><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select><select class="dash-select sb-metric" aria-label="Time to rank"><option value="range">Range time</option><option value="shoot">Shooting time</option><option value="rangepen">Range time + penalties</option></select></div></div>
 <div class="sb-chart" data-draw="rangeBump">—</div>
 </div></details>
 
-<details class="sb-card sb-det" id="whatif-card" data-embeddable><summary class="sb-sum"><span class="sb-h">What if? Each skier with the race’s best at one part</span></summary>
+<details class="sb-card sb-det" id="whatif-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">What if? Each skier with the race’s best at one part</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">Keeps each skier’s own race and swaps in one part: no penalties, the race’s fastest range time, the fastest time on the mat, or the fastest skiing. Each skier is checked on their own against everyone else’s real times, so several can show 1st.</div></div>
 <div class="sb-ctl"><select class="dash-select sb-scen" aria-label="What-if scenario"><option value="clean">Clean shooting (no penalties)</option><option value="range">Fastest range time in the race</option><option value="shoot">Fastest shooting time (on the mat)</option><option value="cleanrange">Clean + fastest range time</option><option value="ski">Fastest skiing in the race</option></select><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select></div></div>
@@ -203,13 +203,13 @@ h3.sb-h{margin:0}
 <div class="sb-tw" style="margin-top:12px" data-draw="wiTable">—</div>
 </div></details>
 
-<details class="sb-card sb-det" id="routes-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Routes to victory</span></summary>
+<details class="sb-card sb-det" id="routes-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Routes to victory</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">Every skier who could have won with one of the what-if options on their own. Green cells show how far ahead of the actual winning time they would have finished; a dash means that option alone was not enough.</div></div></div>
 <div class="sb-tw" data-draw="routesTable">—</div>
 </div></details>
 
-<details class="sb-card sb-det" id="form-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Compared with themselves</span></summary>
+<details class="sb-card sb-det" id="form-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Compared with themselves</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">Each skier against their own average from their other races this season (at least two). Across: skiing speed, % faster or slower than usual (speed measured against the race’s 30 fastest course times, so sprints and pursuits compare). Up: hit rate, points above or below their usual. Top-right is a better day than usual at both.</div></div>
 <div class="sb-ctl"><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select></div></div>
@@ -219,13 +219,13 @@ h3.sb-h{margin:0}
 </div></details>
 
 <div class="sb-two">
-<details class="sb-card sb-det" id="scatter-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Skiing speed vs shooting</span></summary>
+<details class="sb-card sb-det" id="scatter-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Skiing speed vs shooting</span></summary>
 <div class="sb-body">
 
 <div class="sb-s">Each dot is a skier. Across: course time (skiing only). Down: total misses. Top-left is fast and clean; the selected group is highlighted.</div>
 <div class="sb-chart" data-draw="scatter">—</div>
 </div></details>
-<details class="sb-card sb-det" id="stage-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Misses across the field, by shooting</span></summary>
+<details class="sb-card sb-det" id="stage-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Misses across the field, by shooting</span></summary>
 <div class="sb-body">
 
 <div class="sb-s">Total misses by all finishers, with how many shot that round clean</div>
@@ -233,14 +233,14 @@ h3.sb-h{margin:0}
 </div></details>
 </div>
 
-<details class="sb-card sb-det" id="ski-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Ski ranks from IBU course times</span></summary>
+<details class="sb-card sb-det" id="ski-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Ski ranks from IBU course times</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">Course time is skiing only: no range, no penalty loops. Loop columns rank that loop alone; “After S” columns rank the running total.</div></div>
 <div class="sb-legend"><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-ok) 45%, transparent)"></span>top 5</span><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-ok) 18%, transparent)"></span>top 15</span></div></div>
 <div class="sb-tw" data-draw="skiTable">—</div>
 </div></details>
 
-<details class="sb-card sb-det" id="grid-card" data-embeddable><summary class="sb-sum"><span class="sb-h">Shooting card, every skier</span></summary>
+<details class="sb-card sb-det" id="grid-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">Shooting card, every skier</span></summary>
 <div class="sb-body">
 <div class="sb-row"><div><div class="sb-s">In finishing order, with misses at each shooting (P = prone, S = standing).</div></div>
 <div class="sb-legend"><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-ok) 25%, transparent)"></span>clean</span><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-bad) 42%, transparent)"></span>1 miss</span><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-bad) 86%, transparent)"></span>3+ misses</span></div></div>
