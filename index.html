@@ -92,6 +92,8 @@ window.dash=(function(){
 .sb-grp>.sb-body>.sb-card,.sb-grp .sb-two .sb-card{margin-top:0}
 h3.sb-h{margin:0}
 #race .sb-det.sb-card{margin:0}
+.sb-win{background:color-mix(in srgb, #d4a017 55%, transparent)!important;font-weight:700;box-shadow:inset 0 0 0 1px #d4a017}
+.sb-win::before{content:"★ "}
 </style>
 <div class="sb">
 <header id="season-head">
@@ -117,11 +119,11 @@ h3.sb-h{margin:0}
 <p class="sb-s" data-draw="natLede" data-nation="NOR" data-source="nat">—</p>
 <div class="sb-two" style="margin-top:var(--cds-gap-md)">
 <section class="sb-card" data-embeddable>
-<div class="sb-row"><div><h3 class="sb-h">Skiing vs range speed</h3><div class="sb-s">Average rank this season among all finishers. Left is faster on skis; up is faster through the range (entering to leaving, shooting included). Dot size is World Cup points.</div></div></div>
-<div class="sb-chart" data-draw="natMap" data-nation="NOR" data-source="nat" style="min-height:340px">—</div>
+<div class="sb-row"><div><h3 class="sb-h">Skiing vs range speed</h3><div class="sb-s">Average rank this season among all finishers. Left is faster on skis; up is faster through the range (entering to leaving, shooting included). Dot size is World Cup points. Colour shows wins: blue is none, green is the most wins by anyone in the World Cup, in between for the rest.</div></div></div>
+<div class="sb-chart" data-draw="natMap" data-nation="NOR" data-source="nat standings" style="min-height:340px">—</div>
 </section>
 <section class="sb-card" data-embeddable>
-<div class="sb-row"><div><h3 class="sb-h">Every race</h3><div class="sb-s">Finishing place in each race. Green is clean; the redder the cell, the more misses (number of misses in brackets).</div></div></div>
+<div class="sb-row"><div><h3 class="sb-h">Every race</h3><div class="sb-s">Finishing place in each race. Wins are gold with a ★. Otherwise green is clean, and the redder the cell, the more misses (number of misses in brackets).</div></div></div>
 <div class="sb-tw" data-draw="natGrid" data-nation="NOR" data-source="nat_races">—</div>
 </section>
 </div>
@@ -135,11 +137,11 @@ h3.sb-h{margin:0}
 <p class="sb-s" data-draw="natLede" data-nation="FRA" data-source="nat">—</p>
 <div class="sb-two" style="margin-top:var(--cds-gap-md)">
 <section class="sb-card" data-embeddable>
-<div class="sb-row"><div><h3 class="sb-h">Skiing vs range speed</h3><div class="sb-s">Average rank this season among all finishers. Left is faster on skis; up is faster through the range (entering to leaving, shooting included). Dot size is World Cup points.</div></div></div>
-<div class="sb-chart" data-draw="natMap" data-nation="FRA" data-source="nat" style="min-height:340px">—</div>
+<div class="sb-row"><div><h3 class="sb-h">Skiing vs range speed</h3><div class="sb-s">Average rank this season among all finishers. Left is faster on skis; up is faster through the range (entering to leaving, shooting included). Dot size is World Cup points. Colour shows wins: blue is none, green is the most wins by anyone in the World Cup, in between for the rest.</div></div></div>
+<div class="sb-chart" data-draw="natMap" data-nation="FRA" data-source="nat standings" style="min-height:340px">—</div>
 </section>
 <section class="sb-card" data-embeddable>
-<div class="sb-row"><div><h3 class="sb-h">Every race</h3><div class="sb-s">Finishing place in each race. Green is clean; the redder the cell, the more misses (number of misses in brackets).</div></div></div>
+<div class="sb-row"><div><h3 class="sb-h">Every race</h3><div class="sb-s">Finishing place in each race. Wins are gold with a ★. Otherwise green is clean, and the redder the cell, the more misses (number of misses in brackets).</div></div></div>
 <div class="sb-tw" data-draw="natGrid" data-nation="FRA" data-source="nat_races">—</div>
 </section>
 </div>
@@ -153,11 +155,11 @@ h3.sb-h{margin:0}
 <p class="sb-s" data-draw="natLede" data-nation="SWE" data-source="nat">—</p>
 <div class="sb-two" style="margin-top:var(--cds-gap-md)">
 <section class="sb-card" data-embeddable>
-<div class="sb-row"><div><h3 class="sb-h">Skiing vs range speed</h3><div class="sb-s">Average rank this season among all finishers. Left is faster on skis; up is faster through the range (entering to leaving, shooting included). Dot size is World Cup points.</div></div></div>
-<div class="sb-chart" data-draw="natMap" data-nation="SWE" data-source="nat" style="min-height:340px">—</div>
+<div class="sb-row"><div><h3 class="sb-h">Skiing vs range speed</h3><div class="sb-s">Average rank this season among all finishers. Left is faster on skis; up is faster through the range (entering to leaving, shooting included). Dot size is World Cup points. Colour shows wins: blue is none, green is the most wins by anyone in the World Cup, in between for the rest.</div></div></div>
+<div class="sb-chart" data-draw="natMap" data-nation="SWE" data-source="nat standings" style="min-height:340px">—</div>
 </section>
 <section class="sb-card" data-embeddable>
-<div class="sb-row"><div><h3 class="sb-h">Every race</h3><div class="sb-s">Finishing place in each race. Green is clean; the redder the cell, the more misses (number of misses in brackets).</div></div></div>
+<div class="sb-row"><div><h3 class="sb-h">Every race</h3><div class="sb-s">Finishing place in each race. Wins are gold with a ★. Otherwise green is clean, and the redder the cell, the more misses (number of misses in brackets).</div></div></div>
 <div class="sb-tw" data-draw="natGrid" data-nation="SWE" data-source="nat_races">—</div>
 </section>
 </div>
@@ -339,7 +341,7 @@ dash.draw('standTable',(el)=>{
     const tr=document.createElement('tr');tr.dataset.key=[r.gender,r.race_no,r.name].map(encodeURIComponent).join(',');
     const add=(v,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=String(v);tr.appendChild(td);return td;};
     add(r.standing).style.fontWeight='600';add(r.name,'l');add(r.code);add(r.races);add(r.wins);add(r.podiums);add(r.total).style.fontWeight='600';
-    races.forEach(rc2=>{const x=pts.get(rc2.id+'|'+r.name);const td=add(x?(x.points||'·'):'–');if(x){td.dataset.source='points';td.dataset.field='points';td.dataset.where=enc({race_id:rc2.id,name:r.name});td.title='Place '+x.place;if(x.place<=3)td.style.fontWeight='600';}else{td.style.color='var(--color-fg-muted)';}});
+    races.forEach(rc2=>{const x=pts.get(rc2.id+'|'+r.name);const td=add(x?(x.points||'·'):'–');if(x){td.dataset.source='points';td.dataset.field='points';td.dataset.where=enc({race_id:rc2.id,name:r.name});td.title='Place '+x.place;if(x.place<=3)td.style.fontWeight='600';if(x.place===1){td.textContent='';const sp=document.createElement('span');sp.className='sb-m sb-win';sp.textContent=String(x.points);td.appendChild(sp);td.title='Win';}}else{td.style.color='var(--color-fg-muted)';}});
     tb.appendChild(tr);
   });
   t.appendChild(tb);el.appendChild(t);
@@ -696,6 +698,9 @@ dash.draw('natMap',(el)=>{
   const mx=Math.max(20,d3.max(rows,r=>r.avg_ski)),my=Math.max(40,d3.max(rows,r=>r.avg_range));
   const x=d3.scaleLinear().domain([0,mx]).nice().range([m.l,W-m.r]);const y=d3.scaleLinear().domain([0,my]).nice().range([m.t,H-m.b]);
   const rs=d3.scaleSqrt().domain([0,d3.max(rows,r=>r.points)||1]).range([4,13]);
+  const sd=dash.data('standings');let maxW=d3.max(rows,r=>r.wins)||0;
+  if(sd.status==='ok'){const gs=sd.data.filter(s=>s.gender===S.gender);const n=d3.max(gs,s=>+s.race_no);maxW=Math.max(maxW,d3.max(gs.filter(s=>+s.race_no===n),s=>+s.wins)||0);}
+  const winCol=(w)=>{if(!w||!maxW)return dash.colors[0];const p=Math.round(100*w/maxW);return 'color-mix(in srgb, var(--color-ok) '+p+'%, '+dash.colors[0]+')';};
   const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Average ski rank against average range rank for each '+SB_NATIONS[el.dataset.nation]+' skier');
   svg.append('g').attr('class','sb-ax').attr('transform','translate(0,'+(H-m.b)+')').call(d3.axisBottom(x).ticks(Math.max(3,Math.floor(W/80))).tickSize(-(H-m.t-m.b))).call(a=>a.selectAll('line').style('stroke','var(--cds-chart-grid)')).call(a=>a.select('.domain').remove());
   svg.append('g').attr('class','sb-ax').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(6).tickSize(-(W-m.l-m.r))).call(a=>a.selectAll('line').style('stroke','var(--cds-chart-grid)')).call(a=>a.select('.domain').remove());
@@ -703,11 +708,13 @@ dash.draw('natMap',(el)=>{
   svg.append('text').attr('x',m.l+4).attr('y',m.t+10).style('fill','var(--cds-text-secondary)').style('font-size','11px').text('↓ Average range rank (slower)');
   const tip=sbTip(el);
   svg.append('g').selectAll('circle').data(rows.slice().sort((a,b)=>b.points-a.points)).join('circle').attr('cx',r=>x(r.avg_ski)).attr('cy',r=>y(r.avg_range)).attr('r',r=>rs(r.points))
-    .style('fill',dash.colors[0]).attr('fill-opacity',0.8).style('stroke','var(--color-panel)').attr('stroke-width',1).style('cursor','pointer')
-    .on('pointermove',(ev,r)=>tip.show([r.name,(r.standing?('World Cup '+r.standing+', '+r.points+' pts'):'No points yet')+' · '+r.races+' races','Ski rank '+r.avg_ski+' · range rank '+r.avg_range,'Prone '+r.prone+'% · standing '+r.standing_hit+'%'],ev)).on('pointerleave',()=>tip.hide());
+    .style('fill',r=>winCol(r.wins)).attr('fill-opacity',0.85).style('stroke','var(--color-panel)').attr('stroke-width',1).style('cursor','pointer')
+    .on('pointermove',(ev,r)=>tip.show([r.name,(r.standing?('World Cup '+r.standing+', '+r.points+' pts'):'No points yet')+' · '+r.races+' races',(r.wins?r.wins+(r.wins===1?' win':' wins')+' · ':'No wins · ')+r.podiums+' podiums','Ski rank '+r.avg_ski+' · range rank '+r.avg_range,'Prone '+r.prone+'% · standing '+r.standing_hit+'%'],ev)).on('pointerleave',()=>tip.hide());
+  {const lgd=document.createElement('div');lgd.className='sb-legend';lgd.style.marginTop='6px';const steps=maxW?[...new Set([0,Math.round(maxW/2),maxW])]:[0];
+    steps.forEach(w=>{const s=document.createElement('span');const sw=document.createElement('span');sw.className='sb-sw';sw.style.background=winCol(w);s.append(sw,(w===0?'No wins':w+(w===1?' win':' wins'))+(w===maxW&&w?' (most in World Cup)':''));lgd.appendChild(s);});el.appendChild(lgd);}
   const lg=svg.append('g').style('pointer-events','none');const placed=[];
   const hit=(a)=>placed.some(b=>a.x<b.x+b.width+2&&a.x+a.width+2>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y);
-  rows.slice().sort((a,b)=>b.points-a.points).forEach(r=>{const cx=x(r.avg_ski),cy=y(r.avg_range),o=rs(r.points)+3;const t=lg.append('text').style('fill','var(--color-fg)').style('font-size','11px').text(r.last);
+  rows.slice().sort((a,b)=>b.points-a.points).forEach(r=>{const cx=x(r.avg_ski),cy=y(r.avg_range),o=rs(r.points)+3;const dup=rows.filter(q=>q.last===r.last).length>1;const t=lg.append('text').style('fill','var(--color-fg)').style('font-size','11px').text(dup?r.name[0]+'. '+r.last:r.last);
     let ok=false;for(const [tx,ty,an] of [[cx+o,cy+4,'start'],[cx-o,cy+4,'end'],[cx,cy-o-2,'middle'],[cx,cy+o+10,'middle'],[cx+o,cy+14,'start'],[cx-o,cy-6,'end']]){t.attr('x',tx).attr('y',ty).attr('text-anchor',an);const b=t.node().getBBox();if(b.x>=m.l+2&&b.x+b.width<=W-2&&b.y>=m.t&&b.y+b.height<=H-m.b-2&&!hit(b)){placed.push(b);ok=true;break;}}if(!ok)t.remove();});
 });
 dash.draw('natGrid',(el)=>{
@@ -721,7 +728,7 @@ dash.draw('natGrid',(el)=>{
   const th=document.createElement('thead');th.appendChild(hr);t.appendChild(th);const tb=document.createElement('tbody');
   L.forEach(s=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(s.name);const n=document.createElement('td');n.className='l';n.textContent=s.name;tr.appendChild(n);
     races.forEach(r=>{const x=res.get(r.id+'|'+s.name);const td=document.createElement('td');
-      if(x){const sp=document.createElement('span');sp.className='sb-m';sp.style.background=sbMissBg(x.misses);sp.textContent=x.finish_pos+' ('+x.misses+')';if(x.finish_pos<=3)sp.style.fontWeight='600';td.appendChild(sp);td.dataset.source='nat_races';td.dataset.field='finish_pos';td.dataset.where=enc({race_id:r.id,name:s.name});td.title=r.label+': '+x.finish_pos+'. of '+x.finishers+', '+x.misses+' misses, '+x.points+' pts · ski rank '+x.ski_rank+', range rank '+x.range_rank;}
+      if(x){const sp=document.createElement('span');sp.className='sb-m';sp.style.background=sbMissBg(x.misses);sp.textContent=x.finish_pos+' ('+x.misses+')';if(x.finish_pos<=3)sp.style.fontWeight='600';if(x.finish_pos===1){sp.classList.add('sb-win');td.title='Win · ';}td.appendChild(sp);td.dataset.source='nat_races';td.dataset.field='finish_pos';td.dataset.where=enc({race_id:r.id,name:s.name});td.title=(td.title||'')+r.label+': '+x.finish_pos+'. of '+x.finishers+', '+x.misses+' misses, '+x.points+' pts · ski rank '+x.ski_rank+', range rank '+x.range_rank;}
       else{td.textContent='–';td.style.color='var(--color-fg-muted)';}
       tr.appendChild(td);});
     tb.appendChild(tr);});
