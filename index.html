@@ -104,7 +104,7 @@ h3.sb-h{margin:0}
 
 <details class="sb-card sb-det" id="standings-card" open data-embeddable><summary class="sb-sum"><span class="sb-h">World Cup standings</span></summary>
 <div class="sb-body">
-<div class="sb-row"><div><div class="sb-s">IBU World Cup points from the races in this dashboard: 90, 75, 65, 55, 50, 45, 41, 37, 34, 31 for places 1–10, then 30 down to 1 for 40th. Equal points are split by best placings. After the 6 races so far these match the IBU’s official total score exactly; races not added here are not counted.</div></div></div>
+<div class="sb-row"><div><div class="sb-s">IBU World Cup points from the races in this dashboard: 90, 75, 65, 55, 50, 45, 41, 37, 34, 31 for places 1–10, then 30 down to 1 for 40th (mass start: 30 down to 21 for 11th–20th, then 20 down by 2 to 2 for 30th). Equal points are split by best placings. Up to the Le Grand Bornand pursuits these matched the IBU’s official total score exactly; the mass start points are not yet checked against the official total. Races not added here are not counted.</div></div></div>
 <div class="sb-tw" data-draw="standTable" data-source="standings points">—</div>
 </div></details>
 
@@ -256,7 +256,7 @@ h3.sb-h{margin:0}
 
 <script>
 window.S={gender:'Women',race:null,group:'top10',mode:'pos',metric:'range',scen:'clean'};
-window.SB_RACES=['20261126_m_in','20261127_w_in','20261129_m_sp','20261129_w_sp','20261204_m_sp','20261204_w_sp','20261205_m_pu','20261205_w_pu','20261210_w_sp','20261211_m_sp','20261212_m_pu','20261212_w_pu'];
+window.SB_RACES=['20261126_m_in','20261127_w_in','20261129_m_sp','20261129_w_sp','20261204_m_sp','20261204_w_sp','20261205_m_pu','20261205_w_pu','20261210_w_sp','20261211_m_sp','20261212_m_pu','20261212_w_pu','20261213_w_ma','20261213_m_ma'];
 window.sbMMSS=(s)=>{s=+s;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=(s%60).toFixed(1).padStart(4,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;};
 window.sbFit=(sel,maxW)=>{const n=sel.node();if(!n||!n.getComputedTextLength)return sel;let s=n.textContent;while(s.length>3&&n.getComputedTextLength()>maxW){s=s.slice(0,-1);n.textContent=s.trimEnd()+'…';}return sel;};
 window.sbTip=(el)=>{const t=document.createElement('div');t.className='sb-tip';t.hidden=true;el.appendChild(t);return {show(lines,ev){t.replaceChildren(...lines.map((l,i)=>{const d=document.createElement('div');d.textContent=l;if(i>0)d.className='sb-tm';else d.style.fontWeight='600';return d;}));t.hidden=false;const b=el.getBoundingClientRect();let x=ev.clientX-b.left+12,y=ev.clientY-b.top+12;const w=t.offsetWidth,h=t.offsetHeight;if(x+w>b.width)x=Math.max(0,ev.clientX-b.left-w-12);if(y+h>b.height)y=Math.max(0,ev.clientY-b.top-h-12);t.style.left=x+'px';t.style.top=y+'px';},hide(){t.hidden=true;}};};
