@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biathlon World Cup 2026/27 — season</title>
+<style>
+:root{--color-fg:#1f1f1e;--color-fg-muted:#6b6a65;--color-bg:#faf9f5;--color-panel:#ffffff;--color-border-line:#e5e3dc;--color-ok:#2f8a4c;--color-warn:#c27c0e;--color-bad:#c2412d;
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:12px;--cds-font-size-body:14px;--cds-font-size-heading:16px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:32px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-pad-xl:28px;--cds-radius:10px;
+--cds-chart-muted:#b9b6ac;--cds-chart-grid:#ecebe6;--cds-chart-axis:#c9c6bd;--cds-chart-reference:#9a978e;--cds-text-secondary:#6b6a65;
+--cds-surface-popover:#ffffff;--cds-border:#dedbd2;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);
+--c0:#3b6fd8;--c1:#d9733b;--c2:#2f9e6e;--c3:#b54ac2;--c4:#c9a227;--c5:#3aa7c9;--c6:#d1495b;--c7:#7a8c2e;--c8:#8a5a44;--c9:#5c6bc0}
+@media (prefers-color-scheme: dark){:root{--color-fg:#ecebe6;--color-fg-muted:#a3a198;--color-bg:#1d1d1b;--color-panel:#262624;--color-border-line:#3a3936;--color-ok:#5cc07c;--color-bad:#ef6a55;
+--cds-chart-muted:#5f5d57;--cds-chart-grid:#33322f;--cds-chart-axis:#4a4945;--cds-chart-reference:#8d8a82;--cds-text-secondary:#a3a198;--cds-surface-popover:#2e2e2b;--cds-border:#45443f}}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body)}
+#dash-root{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+.dash-select{font:inherit;font-size:13px;color:var(--color-fg);background-color:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 10px}
+.sb-foot{margin-top:32px;font-size:12px;color:var(--color-fg-muted)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script>
+/* Minimal stand-in for the Claude dashboard runtime: loads data/*.json, runs calcs and redraws. */
+window.dash=(function(){
+  const store={}, calcs={}, draws={}, memo={};
+  const url=(id)=>({races:'data/races.json',standings:'data/standings.json',points:'data/points.json'})[id]||('data/'+id.replace(/^r/,'')+'.json');
+  let queued=false; const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;runAll();});};
+  function load(id){if(store[id])return;store[id]={status:'loading',data:[]};fetch(url(id)).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{store[id]={status:'ok',data:j};schedule();}).catch(()=>{store[id]={status:'error',data:[]};schedule();});}
+  function data(id){
+    const c=calcs[id];
+    if(c){const ins=c.inputs.map(data);const bad=ins.find(d=>d.status!=='ok');if(bad)return {status:bad.status,data:null};
+      const m=memo[id];if(m&&m.ins.length===ins.length&&m.ins.every((d,i)=>d===ins[i].data))return {status:'ok',data:m.val};
+      let val;try{val=c.fn(...ins.map(d=>d.data));}catch(e){console.error(e);return {status:'error',data:null};}
+      memo[id]={ins:ins.map(d=>d.data),val};return {status:'ok',data:val};}
+    load(id);return store[id];
+  }
+  function runOne(name){const fn=draws[name];if(!fn)return;document.querySelectorAll('[data-draw="'+name+'"]').forEach(el=>{try{fn(el);}catch(e){console.error(name,e);}});}
+  function runAll(){Object.keys(draws).forEach(runOne);}
+  let started=false;
+  function draw(name,fn){if(fn){draws[name]=fn;if(started)runOne(name);}else runOne(name);}
+  window.addEventListener('DOMContentLoaded',()=>{started=true;runAll();});
+  let lastW=window.innerWidth;window.addEventListener('resize',()=>{if(Math.abs(window.innerWidth-lastW)>20){lastW=window.innerWidth;schedule();}});
+  return {data,calc:(id,o)=>{calcs[id]=o;},draw,onData:()=>{},colors:['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)','var(--c8)','var(--c9)'],
+    params:()=>({}),setParams:()=>{},resetParams:()=>{},setLink:()=>{},refresh:()=>{}};
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.sb{display:flex;flex-direction:column;gap:var(--cds-gap-lg)}
+.sb-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.sb-lede{color:var(--color-fg-muted);margin:6px 0 0}
+.sb-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);position:relative;min-width:0}
+.sb-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.sb-h2{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:var(--cds-gap-md) 0 0}
+.sb-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.sb-row{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--cds-gap-md);flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.sb-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sb-chart{position:relative;min-height:260px}
+.sb-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:5}
+.sb-tip .sb-tm{color:var(--cds-text-secondary)}
+.sb-chart svg text{font-family:var(--font-anthropic-sans)}
+.sb-ax text{fill:var(--cds-text-secondary);font-size:11px}
+.sb-ax line,.sb-ax path{stroke:var(--cds-chart-axis)}
+.sb-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.sb-tw{max-height:560px;overflow:auto}
+.sb-t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-caption)}
+.sb-t th{position:sticky;top:0;background:var(--color-panel);text-align:center;font-weight:var(--cds-font-weight-medium);padding:6px 4px;border-bottom:1px solid var(--color-border-line);z-index:1}
+.sb-t td{padding:3px 4px;text-align:center;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.sb-t .l{text-align:left}
+.sb-m{display:inline-block;min-width:26px;border-radius:4px;padding:2px 4px}
+.sb-up{color:var(--color-ok)}.sb-dn{color:var(--color-bad)}
+.sb-locs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cds-gap-md)}
+.sb-loc{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.sb-loc h3{margin:0 0 6px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
+.sb-rb{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:6px 8px;margin:2px 0;cursor:pointer;color:var(--color-fg);font:inherit;font-size:var(--cds-font-size-caption)}
+.sb-rb:hover{border-color:var(--color-border-line)}
+.sb-rb.on{border-color:var(--color-fg-muted);background:color-mix(in srgb, var(--color-fg) 6%, transparent)}
+.sb-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);align-items:center}
+.sb-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.sb-race-head{display:flex;gap:var(--cds-gap-lg);flex-wrap:wrap;align-items:baseline}
+</style>
+<div class="sb">
+<header id="season-head">
+<h1 class="sb-title">Biathlon World Cup 2026/27: the season so far</h1>
+<p class="sb-lede" data-draw="lede" data-source="standings races">—</p>
+<div class="sb-ctl" style="margin-top:10px"><select class="dash-select sb-gender" aria-label="Women or men"><option value="Women">Women</option><option value="Men">Men</option></select></div>
+</header>
+
+<section class="sb-card" id="standings-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">World Cup standings</h2><div class="sb-s">IBU World Cup points from the races in this dashboard: 90, 75, 65, 55, 50, 45, 41, 37, 34, 31 for places 1–10, then 30 down to 1 for 40th. Equal points are split by best placings. After the 6 races so far these match the IBU’s official total score exactly; races not added here are not counted.</div></div></div>
+<div class="sb-tw" data-draw="standTable" data-source="standings points">—</div>
+</section>
+
+<section class="sb-card" id="cumulative-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">How the points built up</h2><div class="sb-s">Cumulative points after each race for the current top 10.</div></div></div>
+<div class="sb-chart" data-draw="cumChart" data-source="standings">—</div>
+</section>
+
+<section id="locations">
+<h2 class="sb-h2">Locations and races</h2>
+<p class="sb-s">Pick a race to see it in detail below.</p>
+<div class="sb-locs" data-draw="locCards" data-source="races">—</div>
+</section>
+
+<section id="race">
+<div class="sb-row" style="margin-top:var(--cds-gap-md)"><h2 class="sb-h2" data-draw="raceTitle" style="margin:0">—</h2>
+<select class="dash-select" data-draw="raceSel" data-source="races" aria-label="Race"></select></div>
+<p class="sb-s" data-draw="raceLede" style="margin:0 0 var(--cds-gap-md)">—</p>
+<div class="sb" style="gap:var(--cds-gap-lg)">
+
+<section class="sb-card" id="bump-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">Position after every shooting</h2><div class="sb-s">Official positions from the IBU analysis. Red dots are misses at that shooting. Switch to “Ski rank” to rank everyone on course time so far (skiing only: no range, no penalties).</div></div>
+<div class="sb-ctl"><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select><select class="dash-select sb-mode" aria-label="What to rank"><option value="pos">Race position</option><option value="ski">Ski rank (course time)</option></select></div></div>
+<div class="sb-chart" data-draw="bump">—</div>
+</section>
+
+<section class="sb-card" id="range-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">Range and shooting rank at every stop</h2><div class="sb-s">Rank among all finishers at each shooting, then on the total. Range time is entering to leaving the range; shooting time is time on the mat; range + penalties adds penalty loops (or penalty minutes in an individual).</div></div>
+<div class="sb-ctl"><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select><select class="dash-select sb-metric" aria-label="Time to rank"><option value="range">Range time</option><option value="shoot">Shooting time</option><option value="rangepen">Range time + penalties</option></select></div></div>
+<div class="sb-chart" data-draw="rangeBump">—</div>
+</section>
+
+<section class="sb-card" id="whatif-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">What if? Each skier with the race’s best at one part</h2><div class="sb-s">Keeps each skier’s own race and swaps in one part: no penalties, the race’s fastest range time, the fastest time on the mat, or the fastest skiing. Each skier is checked on their own against everyone else’s real times, so several can show 1st.</div></div>
+<div class="sb-ctl"><select class="dash-select sb-scen" aria-label="What-if scenario"><option value="clean">Clean shooting (no penalties)</option><option value="range">Fastest range time in the race</option><option value="shoot">Fastest shooting time (on the mat)</option><option value="cleanrange">Clean + fastest range time</option><option value="ski">Fastest skiing in the race</option></select><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select></div></div>
+<p class="sb-s" data-draw="wiLede" style="margin:0 0 8px">—</p>
+<div class="sb-chart" data-draw="wiChart">—</div>
+<div class="sb-tw" style="margin-top:12px" data-draw="wiTable">—</div>
+</section>
+
+<section class="sb-card" id="routes-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">Routes to victory</h2><div class="sb-s">Every skier who could have won with one of the what-if options on their own. Green cells show how far ahead of the actual winning time they would have finished; a dash means that option alone was not enough.</div></div></div>
+<div class="sb-tw" data-draw="routesTable">—</div>
+</section>
+
+<section class="sb-card" id="form-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">Compared with themselves</h2><div class="sb-s">Each skier against their own average from their other races this season (at least two). Across: skiing speed, % faster or slower than usual (speed measured against the race’s 30 fastest course times, so sprints and pursuits compare). Up: hit rate, points above or below their usual. Top-right is a better day than usual at both.</div></div>
+<div class="sb-ctl"><select class="dash-select sb-group" aria-label="Skiers to show"><option value="top10">Top 10 finishers</option><option value="top20">Top 20 finishers</option><option value="top30">Top 30 finishers</option><option value="NOR">Norway</option><option value="FRA">France</option><option value="SWE">Sweden</option><option value="ITA">Italy</option><option value="GER">Germany</option><option value="SUI">Switzerland</option><option value="AUT">Austria</option><option value="FIN">Finland</option><option value="USA">USA</option><option value="all">All skiers</option></select></div></div>
+<p class="sb-s" data-draw="formLede" style="margin:0 0 8px">—</p>
+<div class="sb-chart" data-draw="formChart" style="min-height:360px">—</div>
+<div class="sb-tw" style="margin-top:12px" data-draw="formTable">—</div>
+</section>
+
+<div class="sb-two">
+<section class="sb-card" id="scatter-card" data-embeddable>
+<h2 class="sb-h">Skiing speed vs shooting</h2>
+<div class="sb-s">Each dot is a skier. Across: course time (skiing only). Down: total misses. Top-left is fast and clean; the selected group is highlighted.</div>
+<div class="sb-chart" data-draw="scatter">—</div>
+</section>
+<section class="sb-card" id="stage-card" data-embeddable>
+<h2 class="sb-h">Misses across the field, by shooting</h2>
+<div class="sb-s">Total misses by all finishers, with how many shot that round clean</div>
+<div class="sb-chart" data-draw="stages">—</div>
+</section>
+</div>
+
+<section class="sb-card" id="ski-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">Ski ranks from IBU course times</h2><div class="sb-s">Course time is skiing only: no range, no penalty loops. Loop columns rank that loop alone; “After S” columns rank the running total.</div></div>
+<div class="sb-legend"><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-ok) 45%, transparent)"></span>top 5</span><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-ok) 18%, transparent)"></span>top 15</span></div></div>
+<div class="sb-tw" data-draw="skiTable">—</div>
+</section>
+
+<section class="sb-card" id="grid-card" data-embeddable>
+<div class="sb-row"><div><h2 class="sb-h">Shooting card, every skier</h2><div class="sb-s">In finishing order, with misses at each shooting (P = prone, S = standing).</div></div>
+<div class="sb-legend"><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-ok) 25%, transparent)"></span>clean</span><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-bad) 42%, transparent)"></span>1 miss</span><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-bad) 86%, transparent)"></span>3+ misses</span></div></div>
+<div class="sb-tw" data-draw="cardTable">—</div>
+</section>
+
+</div>
+</section>
+</div>
+
+<script>
+window.S={gender:'Women',race:null,group:'top10',mode:'pos',metric:'range',scen:'clean'};
+window.SB_RACES=['20261126_m_in','20261127_w_in','20261129_m_sp','20261129_w_sp','20261204_m_sp','20261204_w_sp','20261205_m_pu','20261205_w_pu','20261210_w_sp','20261211_m_sp','20261212_m_pu','20261212_w_pu'];
+window.sbMMSS=(s)=>{s=+s;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=(s%60).toFixed(1).padStart(4,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x;};
+window.sbFit=(sel,maxW)=>{const n=sel.node();if(!n||!n.getComputedTextLength)return sel;let s=n.textContent;while(s.length>3&&n.getComputedTextLength()>maxW){s=s.slice(0,-1);n.textContent=s.trimEnd()+'…';}return sel;};
+window.sbTip=(el)=>{const t=document.createElement('div');t.className='sb-tip';t.hidden=true;el.appendChild(t);return {show(lines,ev){t.replaceChildren(...lines.map((l,i)=>{const d=document.createElement('div');d.textContent=l;if(i>0)d.className='sb-tm';else d.style.fontWeight='600';return d;}));t.hidden=false;const b=el.getBoundingClientRect();let x=ev.clientX-b.left+12,y=ev.clientY-b.top+12;const w=t.offsetWidth,h=t.offsetHeight;if(x+w>b.width)x=Math.max(0,ev.clientX-b.left-w-12);if(y+h>b.height)y=Math.max(0,ev.clientY-b.top-h-12);t.style.left=x+'px';t.style.top=y+'px';},hide(){t.hidden=true;}};};
+window.sbMissBg=(m)=>m===0?'color-mix(in srgb, var(--color-ok) 25%, transparent)':'color-mix(in srgb, var(--color-bad) '+Math.min(90,20+m*22)+'%, transparent)';
+window.sbRaces=()=>{const d=dash.data('races');return d.status==='ok'?d.data.filter(r=>r.gender===S.gender).sort((a,b)=>a.date<b.date?-1:1):null;};
+window.sbMeta=()=>{const d=dash.data('races');if(d.status!=='ok')return null;const all=d.data;let m=all.find(r=>r.id===S.race&&r.gender===S.gender);if(!m){const g=all.filter(r=>r.gender===S.gender).sort((a,b)=>a.date<b.date?1:-1);m=g[0]||null;if(m)S.race=m.id;}return m;};
+window.sbRows=()=>{const m=sbMeta();if(!m)return null;const d=dash.data('r'+m.id);return d.status==='ok'?d.data:null;};
+window.sbState=()=>{const m=sbMeta();if(!m)return dash.data('races').status;return dash.data('r'+m.id).status;};
+window.sbSelect=(rows)=>{const g=S.group;if(g==='all')return rows;if(g.startsWith('top')){const n=+g.slice(3);return rows.filter(r=>+r.finish_pos<=n);}return rows.filter(r=>r.code===g);};
+window.sbStopLabel=(m,k,short)=>{const p=(m.pattern||'')[k-1]==='S'?'standing':'prone';return short?('S'+k):('Shoot '+k+' ('+p+')');};
+window.sbEmpty=(el,what)=>{el.replaceChildren();const st=sbState();el.textContent=st==='error'?'The '+(what||'race')+' could not be loaded.':'—';};
+window.sbRaceDraws=['raceTitle','raceSel','raceLede','bump','rangeBump','wiLede','wiChart','wiTable','routesTable','formLede','formChart','formTable','scatter','stages','skiTable','cardTable','locCards'];
+window.sbRedrawRace=()=>sbRaceDraws.forEach(n=>dash.draw(n));
+window.sbWhatIf=(results)=>{
+  const bestR=d3.min(results,r=>+r.range_time), bestS=d3.min(results,r=>+r.shooting_time), bestC=d3.min(results,r=>+r.course_time);
+  const actual=new Map(results.map(r=>[r.name,(+r.start_gap)+(+r.course_time)+(+r.range_time)+(+r.rest_time)]));
+  const winT=d3.min([...actual.values()]); const out=[];
+  ['clean','range','shoot','cleanrange','ski'].forEach(sc=>{
+    const rows=results.map(r=>{
+      const gap=+r.start_gap, C=+r.course_time, R=+r.range_time, S=+r.shooting_time, P=+r.penalty_time, F=(+r.rest_time)-P;
+      const t={clean:gap+C+R+F, range:gap+C+bestR+P+F, shoot:gap+C+(R-S+bestS)+P+F, cleanrange:gap+C+bestR+F, ski:gap+bestC+R+P+F}[sc];
+      let ahead=0; actual.forEach((v,k)=>{if(k!==r.name&&v<t)ahead++;});
+      const s=Math.round(t*10)/10, wi=ahead+1;
+      return {scenario:sc,name:r.name,last:r.last,code:r.code,finish_pos:+r.finish_pos,wi_time:s,wi_display:sbMMSS(s),gain:Math.round((actual.get(r.name)-t)*10)/10,wi_place:wi,place_change:(+r.finish_pos)-wi,vs_winner:Math.round((t-winT)*10)/10};
+    });
+    rows.sort((a,b)=>a.wi_place-b.wi_place||a.wi_time-b.wi_time); rows.forEach(r=>out.push(r));
+  });
+  return out;
+};
+window.sbRoutes=(whatif)=>{
+  const sc=['clean','range','shoot','cleanrange','ski'], by=new Map();
+  (whatif||[]).forEach(r=>{if(!by.has(r.name))by.set(r.name,{name:r.name,finish_pos:r.finish_pos,behind:Math.round((r.gain+r.vs_winner)*10)/10,g:{}});const o=by.get(r.name);o.g[r.scenario]=r.gain;if(r.wi_place===1&&r.finish_pos!==1)o[r.scenario]=Math.round(-r.vs_winner*10)/10;});
+  const out=[];
+  by.forEach(o=>{const n=sc.filter(k=>o[k]!=null).length;if(n>0){const row={name:o.name,finish_pos:o.finish_pos,behind:o.behind,routes:n};sc.forEach(k=>{row[k]=o[k]!=null?o[k]:null;row[k+'_gain']=o.g[k];});out.push(row);}});
+  return out.sort((a,b)=>a.finish_pos-b.finish_pos);
+};
+window.sbStages=(results)=>{const n=d3.max(results,r=>{let k=0;while(r['miss'+(k+1)]!=null)k++;return k;})||0;const out=[];for(let k=1;k<=n;k++)out.push({stop:k,misses:d3.sum(results,r=>+r['miss'+k]),clean:results.filter(r=>+r['miss'+k]===0).length});return out;};
+SB_RACES.forEach(id=>{
+  dash.calc('wi_'+id,{inputs:['r'+id],title:'What-if finish times',description:'For each skier alone: finish time and place with one part swapped for the best in the field (no penalties, fastest range, fastest shooting, both, or fastest skiing), against everyone else’s real times',fn:(results)=>sbWhatIf(results)});
+  dash.calc('rt_'+id,{inputs:['wi_'+id],title:'Routes to victory',description:'Skiers who would have won with at least one what-if option on their own, with seconds ahead of the actual winning time for each option',fn:(whatif)=>sbRoutes(whatif)});
+  dash.calc('st_'+id,{inputs:['r'+id],title:'Misses by shooting',description:'Total misses and clean rounds across the field at each shooting',fn:(results)=>sbStages(results)});
+});
+const bind=(cls,key,after)=>document.querySelectorAll(cls).forEach(s=>s.addEventListener('change',()=>{S[key]=s.value;document.querySelectorAll(cls).forEach(o=>{o.value=s.value;});after();}));
+bind('.sb-gender','gender',()=>{S.race=null;['lede','standTable','cumChart'].forEach(n=>dash.draw(n));sbRedrawRace();});
+bind('.sb-group','group',()=>['bump','rangeBump','wiChart','formChart','scatter'].forEach(n=>dash.draw(n)));
+bind('.sb-mode','mode',()=>dash.draw('bump'));
+bind('.sb-metric','metric',()=>dash.draw('rangeBump'));
+bind('.sb-scen','scen',()=>['wiLede','wiChart','wiTable'].forEach(n=>dash.draw(n)));
+</script>
+
+<script>
+/* ---------- Season ---------- */
+const mkB=(txt,src,field,where)=>{const b=document.createElement('b');b.dataset.source=src;b.dataset.field=field;b.dataset.where=where;b.textContent=String(txt);return b;};
+const enc=(o)=>Object.entries(o).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
+const latest=(rows,g)=>{const rr=rows.filter(r=>r.gender===g);const n=d3.max(rr,r=>+r.race_no);return rr.filter(r=>+r.race_no===n).sort((a,b)=>a.standing-b.standing||b.total-a.total);};
+dash.draw('lede',(el)=>{
+  el.replaceChildren();
+  const s=dash.data('standings');
+  el.classList.toggle('dash-skeleton',s.status==='loading');
+  if(s.status!=='ok'){el.textContent='—';return;}
+  const parts=[];
+  ['Women','Men'].forEach(g=>{const L=latest(s.data,g);if(!L.length)return;const w=L[0];parts.push([g,w,+L[0].race_no]);});
+  parts.forEach(([g,w,n],i)=>{
+    el.append(i?' ':'' ,'After ',mkB(n,'standings','race_no',enc({gender:g,race_no:n,name:w.name})),' '+g.toLowerCase()+'’s races, ',mkB(w.name,'standings','name',enc({gender:g,race_no:n,name:w.name})),' leads with ',mkB(w.total,'standings','total',enc({gender:g,race_no:n,name:w.name})),' points.');
+  });
+});
+dash.draw('standTable',(el)=>{
+  el.replaceChildren();
+  const s=dash.data('standings'), p=dash.data('points'), rc=dash.data('races');
+  if(s.status!=='ok'||p.status!=='ok'||rc.status!=='ok'){el.textContent=[s,p,rc].some(d=>d.status==='error')?'The standings could not be loaded.':'—';return;}
+  const races=rc.data.filter(r=>r.gender===S.gender).sort((a,b)=>a.date<b.date?-1:1);
+  const L=latest(s.data,S.gender);
+  const pts=new Map(p.data.filter(r=>r.gender===S.gender).map(r=>[r.race_id+'|'+r.name,r]));
+  const t=document.createElement('table');t.className='sb-t';t.dataset.source='standings';t.dataset.rowKey='gender,race_no,name';
+  const th=document.createElement('thead');const hr=document.createElement('tr');
+  const H=(txt,f,cls)=>{const c=document.createElement('th');c.textContent=txt;if(f)c.dataset.field=f;if(cls)c.className=cls;hr.appendChild(c);return c;};
+  H('Rank','standing');H('Skier','name','l');H('Nation','code');H('Races','races');H('Wins','wins');H('Podiums','podiums');H('Points','total');
+  races.forEach(r=>{const c=H(r.location.split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase()+' '+r.kind.slice(0,2).toUpperCase());c.title=r.label+', '+r.location+', '+r.date;});
+  th.appendChild(hr);t.appendChild(th);
+  const tb=document.createElement('tbody');
+  L.forEach(r=>{
+    const tr=document.createElement('tr');tr.dataset.key=[r.gender,r.race_no,r.name].map(encodeURIComponent).join(',');
+    const add=(v,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=String(v);tr.appendChild(td);return td;};
+    add(r.standing).style.fontWeight='600';add(r.name,'l');add(r.code);add(r.races);add(r.wins);add(r.podiums);add(r.total).style.fontWeight='600';
+    races.forEach(rc2=>{const x=pts.get(rc2.id+'|'+r.name);const td=add(x?(x.points||'·'):'–');if(x){td.dataset.source='points';td.dataset.field='points';td.dataset.where=enc({race_id:rc2.id,name:r.name});td.title='Place '+x.place;if(x.place<=3)td.style.fontWeight='600';}else{td.style.color='var(--color-fg-muted)';}});
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);el.appendChild(t);
+});
+dash.draw('cumChart',(el)=>{
+  el.replaceChildren();
+  const s=dash.data('standings'), rc=dash.data('races');
+  if(s.status!=='ok'||rc.status!=='ok'){el.textContent='—';return;}
+  const races=rc.data.filter(r=>r.gender===S.gender).sort((a,b)=>a.date<b.date?-1:1);
+  const rows=s.data.filter(r=>r.gender===S.gender);
+  const top=latest(rows,S.gender).slice(0,10).map(r=>r.name);
+  const W=el.clientWidth||600,narrow=W<560,H=320,m={t:16,r:narrow?90:150,b:46,l:40};
+  const x=d3.scalePoint().domain(races.map((r,i)=>i+1)).range([m.l+6,W-m.r]);
+  const y=d3.scaleLinear().domain([0,d3.max(rows.filter(r=>top.includes(r.name)),r=>+r.total)||1]).nice().range([H-m.b,m.t]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Cumulative World Cup points after each race for the current top 10');
+  svg.append('g').attr('class','sb-ax').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(5).tickSize(-(W-m.l-m.r))).call(a=>a.selectAll('line').style('stroke','var(--cds-chart-grid)')).call(a=>a.select('.domain').remove());
+  const xa=svg.append('g').attr('class','sb-ax').attr('transform','translate(0,'+(H-m.b)+')');
+  races.forEach((r,i)=>{const g=xa.append('g').attr('transform','translate('+x(i+1)+',0)');g.append('text').attr('y',14).attr('text-anchor','middle').text(r.kind.slice(0,narrow?2:6));g.append('text').attr('y',27).attr('text-anchor','middle').text(narrow?r.date.slice(8):r.date.slice(5).replace('-','/'));});
+  const tip=sbTip(el);const ln=d3.line().x(d=>x(d.race_no)).y(d=>y(d.total));
+  const gl=svg.append('g');
+  const ends=[];
+  top.forEach((nm,i)=>{
+    const pts=rows.filter(r=>r.name===nm).sort((a,b)=>a.race_no-b.race_no);
+    const c=dash.colors[i%dash.colors.length];
+    const grp=gl.append('g').attr('class','sb-cl');
+    grp.append('path').attr('d',ln(pts)).attr('fill','none').style('stroke',c).attr('stroke-width',2);
+    grp.selectAll('circle').data(pts).join('circle').attr('cx',d=>x(d.race_no)).attr('cy',d=>y(d.total)).attr('r',3).style('fill',c);
+    const last=pts[pts.length-1];ends.push({nm,c,y:y(last.total),txt:last.standing+'. '+nm.split(' ').slice(-1)[0]+' '+last.total});
+    grp.append('path').attr('d',ln(pts)).attr('fill','none').attr('stroke','transparent').attr('stroke-width',12).style('cursor','pointer')
+      .on('pointermove',(ev)=>{gl.selectAll('.sb-cl').attr('opacity',0.15);grp.attr('opacity',1);tip.show([nm+' ('+last.code+')','Now '+last.standing+' with '+last.total+' points',...pts.map(p=>races[p.race_no-1].label.replace(/'s/,'')+': '+p.total)],ev);})
+      .on('pointerleave',()=>{gl.selectAll('.sb-cl').attr('opacity',1);tip.hide();});
+  });
+  ends.sort((a,b)=>a.y-b.y);let prev=-1e9;ends.forEach(e=>{e.y=Math.max(e.y,prev+12);prev=e.y;sbFit(svg.append('text').attr('x',W-m.r+8).attr('y',e.y+4).style('fill',e.c).style('font-size','11px').text(e.txt),m.r-12);});
+});
+dash.draw('locCards',(el)=>{
+  el.replaceChildren();
+  const rc=sbRaces();
+  if(!rc){el.textContent=dash.data('races').status==='error'?'The race list could not be loaded.':'—';return;}
+  const cur=sbMeta();
+  d3.groups(rc,r=>r.location).forEach(([loc,rs])=>{
+    const card=document.createElement('div');card.className='sb-loc';
+    const h=document.createElement('h3');h.textContent=loc;card.appendChild(h);
+    rs.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='sb-rb'+(cur&&cur.id===r.id?' on':'');
+      const a=document.createElement('div');a.textContent=r.label.replace(/^(Women|Men)'s /,'').replace(/^./,c=>c.toUpperCase())+' · '+new Date(r.date+'T12:00:00Z').toLocaleDateString(undefined,{day:'numeric',month:'short',timeZone:'UTC'});a.style.fontWeight='600';
+      const w=document.createElement('div');w.className='sb-s';w.append('Winner: ');const wb=document.createElement('span');wb.dataset.source='races';wb.dataset.field='winner';wb.dataset.where='id='+encodeURIComponent(r.id);wb.textContent=r.winner;w.append(wb,' ('+r.winner_code+')');
+      b.append(a,w);b.addEventListener('click',()=>{S.race=r.id;sbRedrawRace();const t=document.getElementById('race');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});card.appendChild(b);});
+    el.appendChild(card);
+  });
+});
+</script>
+
+<script>
+/* ---------- Race header ---------- */
+dash.draw('raceSel',(sel)=>{
+  const rc=sbRaces();const cur=sbMeta();
+  sel.replaceChildren();
+  if(!rc)return;
+  d3.groups(rc,r=>r.location).forEach(([loc,rs])=>{const og=document.createElement('optgroup');og.label=loc;rs.forEach(r=>og.appendChild(new Option(r.label.replace(/^(Women|Men)'s /,'')+' · '+r.date.slice(8)+'.'+r.date.slice(5,7),r.id)));sel.appendChild(og);});
+  if(cur)sel.value=cur.id;
+  sel.onchange=()=>{S.race=sel.value;sbRedrawRace();};
+});
+dash.draw('raceTitle',(el)=>{const m=sbMeta();el.textContent=m?m.label+', '+m.location:'—';});
+dash.draw('raceLede',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=sbRows();
+  if(!m||!rows){el.textContent='—';return;}
+  const w=rows[0];const src='r'+m.id;const mk=(t,f,row)=>{const b=document.createElement('b');b.dataset.source=src;b.dataset.field=f;b.dataset.where='name='+encodeURIComponent(row.name);b.textContent=String(t);return b;};
+  const fast=rows.find(r=>+r.ski_rank===1);
+  el.append(new Date(m.date+'T12:00:00Z').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+' · '+m.shootings+' shootings ('+m.pattern.split('').join(', ')+') · ',mk(rows.length,'finish_pos',rows[rows.length-1]),' finishers. ',mk(w.name,'name',w),' won in ',mk(w.finish_display,'finish_display',w),' with ',mk(w.misses,'misses',w),' misses. Fastest skier: ',mk(fast.name,'name',fast),', who finished ',mk(fast.finish_pos,'finish_pos',fast),'. A miss cost about ',mk(w.penalty_per_miss,'penalty_per_miss',w),' s.');
+});
+</script>
+
+<script>
+/* ---------- Rank-line chart (shared by position and range charts) ---------- */
+window.sbLines=(el,rows,cols,labs,missF,src,tipFn,endLabel)=>{
+  const W=el.clientWidth||600, narrow=W<560;
+  const maxP=Math.max(5,d3.max(rows,r=>d3.max(cols,c=>+r[c]))||5);
+  const H=Math.max(260,maxP*(rows.length>25?12:18)+50);
+  const m={t:30,r:narrow?88:150,b:10,l:30};
+  const x=d3.scalePoint().domain(cols).range([m.l+8,W-m.r]);
+  const y=d3.scaleLinear().domain([1,maxP]).range([m.t,H-m.b]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Rank of each selected skier at every stage');
+  svg.append('g').selectAll('line').data(cols).join('line').attr('x1',c=>x(c)).attr('x2',c=>x(c)).attr('y1',m.t-6).attr('y2',H-m.b).style('stroke','var(--cds-chart-grid)');
+  svg.append('g').attr('class','sb-ax').selectAll('text').data(cols).join('text').attr('x',c=>x(c)).attr('y',14).attr('text-anchor',(c,i)=>i===0?'start':i===cols.length-1?'end':'middle').text((c,i)=>labs[i]);
+  const ax=svg.append('g').attr('class','sb-ax').attr('transform','translate('+m.l+',0)').call(d3.axisLeft(y).ticks(Math.min(maxP,10)).tickFormat(d3.format('d')).tickSize(3));ax.select('.domain').remove();
+  const tip=sbTip(el);const g=svg.append('g');const col=(i)=>dash.colors[i%dash.colors.length];const ln=d3.line().x(d=>d.x).y(d=>d.y);
+  const endF=cols[cols.length-1];
+  rows.forEach((r,i)=>{
+    const pts=cols.map(c=>({x:x(c),y:y(+r[c])}));
+    const grp=g.append('g').attr('class','sb-line');
+    grp.append('path').attr('d',ln(pts)).attr('fill','none').style('stroke',col(i)).attr('stroke-width',2.2).attr('stroke-opacity',0.9);
+    pts.forEach((p,k)=>{const mm=missF[k]?+r[missF[k]]:null;
+      if(mm>0){grp.append('circle').attr('cx',p.x).attr('cy',p.y).attr('r',7).style('fill','var(--color-bad)');grp.append('text').attr('x',p.x).attr('y',p.y+3.5).attr('text-anchor','middle').style('fill','var(--color-bg)').style('font-size','10px').style('font-weight','600').text(mm);}
+      else grp.append('circle').attr('cx',p.x).attr('cy',p.y).attr('r',mm===0?3.2:2.6).style('fill',col(i));});
+    sbFit(grp.append('text').attr('x',W-m.r+8).attr('y',y(+r[endF])+4).style('fill',col(i)).style('font-size','11px').text(endLabel(r,narrow)),m.r-12);
+    grp.append('path').attr('d',ln(pts)).attr('fill','none').attr('stroke','transparent').attr('stroke-width',12).style('cursor','pointer')
+      .on('pointermove',(ev)=>{g.selectAll('.sb-line').attr('opacity',0.15);grp.attr('opacity',1);tip.show(tipFn(r),ev);})
+      .on('pointerleave',()=>{g.selectAll('.sb-line').attr('opacity',1);tip.hide();});
+  });
+};
+window.sbInfo=(r,m)=>{const st=[];for(let k=1;k<=m.shootings;k++)st.push(r['miss'+k]);return [r.name+' ('+r.code+')',(m.kind==='Pursuit'?'Start '+r.start_pos+' → ':'')+'finish '+r.finish_pos+' ('+r.finish_display+')','Misses '+st.join('-')+' = '+r.misses,'Course time '+r.course_display+' (ski rank '+r.ski_rank+') · range '+r.range_display+' (rank '+r.range_rank+')'];};
+dash.draw('bump',(el)=>{
+  el.replaceChildren();const m=sbMeta();const all=sbRows();
+  if(!m||!all){sbEmpty(el);return;}
+  const rows=sbSelect(all);const n=m.shootings;const narrow=(el.clientWidth||600)<560;
+  let cols=[],labs=[],mf=[];
+  if(S.mode==='ski'){for(let k=1;k<=n;k++){cols.push('ski_rank_s'+k);labs.push(narrow?'S'+k:'After shoot '+k);mf.push('miss'+k);}cols.push('ski_rank');labs.push(narrow?'Total':'Total ski rank');mf.push(null);}
+  else{if(m.kind==='Pursuit'){cols.push('start_pos');labs.push('Start');mf.push(null);}for(let k=1;k<=n;k++){cols.push('pos_s'+k);labs.push(narrow?'S'+k:sbStopLabel(m,k));mf.push('miss'+k);}cols.push('finish_pos');labs.push('Finish');mf.push(null);}
+  el.dataset.source='r'+m.id;
+  sbLines(el,rows,cols,labs,mf,'r'+m.id,(r)=>sbInfo(r,m),(r,nw)=>r[cols[cols.length-1]]+'. '+r.last+(nw?'':' ('+r.code+')'));
+});
+dash.draw('rangeBump',(el)=>{
+  el.replaceChildren();const m=sbMeta();const all=sbRows();
+  if(!m||!all){sbEmpty(el);return;}
+  const rows=sbSelect(all);const n=m.shootings;const narrow=(el.clientWidth||600)<560;
+  const met=S.metric;const rk={range:'range_rank',shoot:'shoot_rank',rangepen:'rangepen_rank'}[met];const tot={range:'range_rank',shoot:'shooting_rank',rangepen:'rangepen_rank'}[met];
+  const tf={range:'range',shoot:'shoot',rangepen:'rangepen'}[met];const tt={range:'range_time',shoot:'shooting_time',rangepen:'rangepen_time'}[met];
+  const cols=[],labs=[],mf=[];for(let k=1;k<=n;k++){cols.push(rk+k);labs.push(narrow?'S'+k:sbStopLabel(m,k));mf.push('miss'+k);}cols.push(tot);labs.push('Total');mf.push(null);
+  const nm={range:'Range',shoot:'Shooting',rangepen:'Range + penalties'}[met];
+  const fmt=(v)=>{v=+v;return v>=60?sbMMSS(v):v.toFixed(1)+' s';};
+  el.dataset.source='r'+m.id;
+  sbLines(el,rows,cols,labs,mf,'r'+m.id,(r)=>{const L=[r.name+' ('+r.code+') · finished '+r.finish_pos,nm+' time:'];for(let k=1;k<=n;k++)L.push(sbStopLabel(m,k)+': '+fmt(r[tf+k])+' (#'+r[rk+k]+')');L.push('Total: '+fmt(r[tt])+' (#'+r[tot]+')');return L;},(r,nw)=>r[tot]+'. '+r.last+(nw?'':' ('+r.code+')'));
+});
+</script>
+
+<script>
+/* ---------- What-if and routes ---------- */
+window.sbWLabel={clean:'clean shooting',range:'the race’s fastest range time',shoot:'the race’s fastest time on the mat',cleanrange:'clean shooting and the fastest range time',ski:'the race’s fastest skiing'};
+const wiRows=()=>{const m=sbMeta();if(!m)return null;const d=dash.data('wi_'+m.id);return d.status==='ok'&&Array.isArray(d.data)?d.data.filter(r=>r.scenario===S.scen):null;};
+dash.draw('wiLede',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=wiRows();
+  if(!m||!rows||!rows.length){el.textContent='—';return;}
+  const src='wi_'+m.id;const mk=(t,f,row)=>{const b=document.createElement('b');b.dataset.source=src;b.dataset.field=f;b.dataset.where='scenario='+encodeURIComponent(row.scenario)+'&name='+encodeURIComponent(row.name);b.textContent=String(t);return b;};
+  const wins=rows.filter(r=>r.wi_place===1&&r.finish_pos!==1);
+  const big=rows.slice().sort((a,b)=>b.place_change-a.place_change||a.wi_place-b.wi_place)[0];
+  el.append('Each skier gets '+sbWLabel[S.scen]+' on their own, against everyone else’s real race. ');
+  if(wins.length)el.append(String(wins.length)+(wins.length===1?' skier':' skiers')+' would have won, led by ',mk(wins[0].name,'name',wins[0]),'. ');else el.append('Nobody else would have won. ');
+  el.append('Biggest climb: ',mk(big.name,'name',big),', from ',mk(big.finish_pos,'finish_pos',big),' to ',mk(big.wi_place,'wi_place',big),'.');
+});
+dash.draw('wiChart',(el)=>{
+  el.replaceChildren();const m=sbMeta();const all=wiRows();
+  if(!m||!all){el.textContent='—';return;}
+  el.dataset.source='wi_'+m.id;
+  const rows=sbSelect(all);
+  const W=el.clientWidth||600,narrow=W<560;
+  const maxP=Math.max(5,d3.max(rows,r=>Math.max(r.finish_pos,r.wi_place)));
+  const H=Math.max(240,maxP*(rows.length>25?12:18)+60);
+  const mg={t:30,r:narrow?100:170,b:10,l:narrow?100:170};const x0=mg.l,x1=W-mg.r;
+  const y=d3.scaleLinear().domain([1,maxP]).range([mg.t,H-mg.b]);
+  const yPos=new Map();let prevY=-1e9;rows.slice().sort((a,b)=>a.wi_place-b.wi_place||a.wi_time-b.wi_time).forEach(r=>{const yy=Math.max(y(r.wi_place),prevY+12);yPos.set(r.name,yy);prevY=yy;});
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',Math.max(H,prevY+mg.b+6)).attr('role','img').attr('aria-label','Actual place against what-if place for each selected skier');
+  svg.append('text').attr('x',x0).attr('y',14).attr('text-anchor','middle').style('fill','var(--cds-text-secondary)').style('font-size','11px').text('Actual place');
+  svg.append('text').attr('x',x1).attr('y',14).attr('text-anchor','middle').style('fill','var(--cds-text-secondary)').style('font-size','11px').text('What-if place');
+  [x0,x1].forEach(xx=>svg.append('line').attr('x1',xx).attr('x2',xx).attr('y1',mg.t-6).attr('y2',Math.max(H,prevY+6)-mg.b).style('stroke','var(--cds-chart-grid)'));
+  const tip=sbTip(el);const g=svg.append('g');
+  rows.forEach(r=>{
+    const yR=yPos.get(r.name);const c=r.place_change>0?'var(--color-ok)':r.place_change<0?'var(--color-bad)':'var(--cds-chart-muted)';
+    const grp=g.append('g').attr('class','sb-wl');
+    grp.append('line').attr('x1',x0).attr('x2',x1).attr('y1',y(r.finish_pos)).attr('y2',yR).style('stroke',c).attr('stroke-width',2);
+    grp.append('circle').attr('cx',x0).attr('cy',y(r.finish_pos)).attr('r',3.5).style('fill',c);grp.append('circle').attr('cx',x1).attr('cy',yR).attr('r',3.5).style('fill',c);
+    sbFit(grp.append('text').attr('x',x0-8).attr('y',y(r.finish_pos)+4).attr('text-anchor','end').style('fill','var(--color-fg)').style('font-size','11px').text(r.finish_pos+'. '+r.last),x0-12);
+    sbFit(grp.append('text').attr('x',x1+8).attr('y',yR+4).style('fill','var(--color-fg)').style('font-size','11px').text(r.wi_place+'. '+r.last+' ('+(r.place_change>0?'+':'')+r.place_change+')'),W-x1-12);
+    grp.append('line').attr('x1',x0).attr('x2',x1).attr('y1',y(r.finish_pos)).attr('y2',yR).attr('stroke','transparent').attr('stroke-width',12).style('cursor','pointer')
+      .on('pointermove',(ev)=>{g.selectAll('.sb-wl').attr('opacity',0.15);grp.attr('opacity',1);tip.show([r.name+' ('+r.code+')','Actual place '+r.finish_pos+' → what-if place '+r.wi_place,'What-if time '+r.wi_display+' (saves '+r.gain.toFixed(1)+' s)',r.vs_winner>0?r.vs_winner.toFixed(1)+' s behind the actual winning time':Math.abs(r.vs_winner).toFixed(1)+' s ahead of the actual winning time'],ev);})
+      .on('pointerleave',()=>{g.selectAll('.sb-wl').attr('opacity',1);tip.hide();});
+  });
+});
+const mkTable=(src,key,heads)=>{const t=document.createElement('table');t.className='sb-t';t.dataset.source=src;t.dataset.rowKey=key;const th=document.createElement('thead');const tr=document.createElement('tr');heads.forEach(([txt,f,cls])=>{const c=document.createElement('th');c.textContent=txt;if(f)c.dataset.field=f;if(cls)c.className=cls;tr.appendChild(c);});th.appendChild(tr);t.appendChild(th);const tb=document.createElement('tbody');t.appendChild(tb);return [t,tb];};
+const cell=(tr,v,cls)=>{const td=document.createElement('td');if(cls)td.className=cls;td.textContent=String(v);tr.appendChild(td);return td;};
+dash.draw('wiTable',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=wiRows();
+  if(!m||!rows){el.textContent='—';return;}
+  const [t,tb]=mkTable('wi_'+m.id,'scenario,name',[['What-if place','wi_place'],['Skier','name','l'],['Actual place','finish_pos'],['Places','place_change'],['What-if time','wi_display'],['Saved (s)','gain']]);
+  rows.forEach(r=>{const tr=document.createElement('tr');tr.dataset.key=encodeURIComponent(r.scenario)+','+encodeURIComponent(r.name);
+    cell(tr,r.wi_place).style.fontWeight='600';cell(tr,r.name,'l');cell(tr,r.finish_pos);const ch=cell(tr,r.place_change>0?'+'+r.place_change:String(r.place_change));ch.className=r.place_change>0?'sb-up':r.place_change<0?'sb-dn':'';cell(tr,r.wi_display);cell(tr,r.gain.toFixed(1));tb.appendChild(tr);});
+  el.appendChild(t);
+});
+dash.draw('routesTable',(el)=>{
+  el.replaceChildren();const m=sbMeta();if(!m){el.textContent='—';return;}
+  const d=dash.data('rt_'+m.id);if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent=d.status==='error'?'The race could not be loaded.':'—';return;}
+  if(!d.data.length){el.textContent='No one else could have won with a single change.';return;}
+  const [t,tb]=mkTable('rt_'+m.id,'name',[['Place','finish_pos'],['Skier','name','l'],['Behind (s)','behind'],['Clean','clean'],['Best range','range'],['Best mat','shoot'],['Clean + best range','cleanrange'],['Best skiing','ski'],['Routes','routes']]);
+  d.data.forEach(r=>{const tr=document.createElement('tr');cell(tr,r.finish_pos);cell(tr,r.name,'l');cell(tr,r.behind.toFixed(1));
+    ['clean','range','shoot','cleanrange','ski'].forEach(k=>{const td=document.createElement('td');const s=document.createElement('span');s.className='sb-m';s.style.minWidth='44px';
+      if(r[k]!=null){s.textContent=r[k].toFixed(1);s.style.background='color-mix(in srgb, var(--color-ok) 40%, transparent)';}
+      else{const gn=r[k+'_gain'];s.textContent=(gn!=null&&Math.abs(gn)<0.05&&k!=='cleanrange')?(k==='clean'?'already clean':'already best'):'–';s.style.color='var(--color-fg-muted)';}
+      td.appendChild(s);tr.appendChild(td);});
+    cell(tr,r.routes).style.fontWeight='600';tb.appendChild(tr);});
+  el.appendChild(t);
+});
+</script>
+
+<script>
+/* ---------- Scatter, stages, tables ---------- */
+dash.draw('scatter',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=sbRows();
+  if(!m||!rows){sbEmpty(el);return;}
+  el.dataset.source='r'+m.id;
+  const sel=new Set(sbSelect(rows).map(r=>r.name));
+  const W=el.clientWidth||400,H=320,mg={t:14,r:16,b:40,l:40};
+  const x=d3.scaleLinear().domain(d3.extent(rows,r=>+r.course_time)).nice().range([mg.l,W-mg.r]);
+  const maxM=d3.max(rows,r=>+r.misses);const y=d3.scaleLinear().domain([-0.5,maxM+0.5]).range([mg.t,H-mg.b]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Course time against total misses for every skier');
+  svg.append('g').attr('class','sb-ax').attr('transform','translate(0,'+(H-mg.b)+')').call(d3.axisBottom(x).ticks(Math.max(3,Math.floor(W/90))).tickFormat(sbMMSS).tickSize(3));
+  svg.append('g').attr('class','sb-ax').attr('transform','translate('+mg.l+',0)').call(d3.axisLeft(y).ticks(Math.min(maxM+1,10)).tickFormat(d3.format('d')).tickSize(-(W-mg.l-mg.r))).call(a=>a.selectAll('line').style('stroke','var(--cds-chart-grid)')).call(a=>a.select('.domain').remove());
+  svg.append('text').attr('x',W-mg.r).attr('y',H-6).attr('text-anchor','end').style('fill','var(--cds-text-secondary)').style('font-size','11px').text('Course time → slower');
+  const tip=sbTip(el);const jit=r=>(((+r.bib*37)%11)-5)/14;
+  const ord=rows.slice().sort((a,b)=>(sel.has(a.name)?1:0)-(sel.has(b.name)?1:0));
+  svg.append('g').selectAll('circle').data(ord).join('circle').attr('cx',r=>x(+r.course_time)).attr('cy',r=>y(+r.misses+jit(r))).attr('r',r=>sel.has(r.name)?5.5:3.5)
+    .style('fill',r=>sel.has(r.name)?dash.colors[0]:'var(--cds-chart-muted)').style('stroke','var(--color-panel)').attr('stroke-width',1).style('cursor','pointer')
+    .on('pointermove',(ev,r)=>tip.show(sbInfo(r,m),ev)).on('pointerleave',()=>tip.hide());
+  const lg=svg.append('g').style('pointer-events','none');const placed=[];
+  const hit=(a)=>placed.some(b=>a.x<b.x+b.width+2&&a.x+a.width+2>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y);
+  rows.filter(r=>+r.finish_pos<=5).forEach(r=>{const cx=x(+r.course_time),cy=y(+r.misses+jit(r));const t=lg.append('text').style('fill','var(--color-fg)').style('font-size','11px').text(r.finish_pos+'. '+r.last);
+    let ok=false;for(const [tx,ty,an] of [[cx+7,cy+4,'start'],[cx-7,cy+4,'end'],[cx+7,cy+16,'start'],[cx+7,cy-8,'start'],[cx-7,cy+16,'end'],[cx-7,cy-8,'end']]){t.attr('x',tx).attr('y',ty).attr('text-anchor',an);const b=t.node().getBBox();if(b.x>=mg.l+2&&b.x+b.width<=W-2&&b.y+b.height<=H-mg.b-18&&!hit(b)){placed.push(b);ok=true;break;}}if(!ok)t.remove();});
+});
+dash.draw('stages',(el)=>{
+  el.replaceChildren();const m=sbMeta();if(!m){el.textContent='—';return;}
+  const d=dash.data('st_'+m.id);if(d.status!=='ok'||!Array.isArray(d.data)){el.textContent=d.status==='error'?'The race could not be loaded.':'—';return;}
+  el.dataset.source='st_'+m.id;
+  const data=d.data.map(r=>Object.assign({lab:sbStopLabel(m,r.stop).replace('Shoot ','')},r));
+  const W=el.clientWidth||400,H=300,mg={t:24,r:10,b:46,l:10};
+  const x=d3.scaleBand().domain(data.map(r=>r.lab)).range([mg.l,W-mg.r]).padding(0.3);
+  const y=d3.scaleLinear().domain([0,(d3.max(data,r=>r.misses)||1)*1.1]).range([H-mg.b,mg.t]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Bar chart of total misses at each shooting');
+  svg.append('line').attr('x1',mg.l).attr('x2',W-mg.r).attr('y1',H-mg.b).attr('y2',H-mg.b).style('stroke','var(--cds-chart-axis)');
+  svg.append('g').selectAll('rect').data(data).join('rect').attr('x',r=>x(r.lab)).attr('width',x.bandwidth()).attr('y',r=>y(r.misses)).attr('height',r=>y(0)-y(r.misses)).attr('rx',3).style('fill',r=>(m.pattern[r.stop-1]==='S')?dash.colors[1]:dash.colors[0]);
+  svg.append('g').selectAll('text').data(data).join('text').attr('x',r=>x(r.lab)+x.bandwidth()/2).attr('y',r=>y(r.misses)-6).attr('text-anchor','middle').style('fill','var(--color-fg)').style('font-size','12px').style('font-weight','600').text(r=>r.misses);
+  const lb=svg.append('g').selectAll('g').data(data).join('g').attr('transform',r=>'translate('+(x(r.lab)+x.bandwidth()/2)+','+(H-mg.b+16)+')');
+  lb.append('text').attr('text-anchor','middle').style('fill','var(--cds-text-secondary)').style('font-size','11px').text(r=>r.lab);
+  lb.append('text').attr('y',15).attr('text-anchor','middle').style('fill','var(--cds-text-secondary)').style('font-size','11px').text(r=>r.clean+' clean');
+});
+dash.draw('skiTable',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=sbRows();if(!m||!rows){sbEmpty(el);return;}
+  const n=m.shootings;const H=[['Ski rank','ski_rank'],['Skier','name','l'],['Place','finish_pos']];
+  for(let k=1;k<=n+1;k++)H.push(['Loop '+k,'ski_rank_leg'+k]);for(let k=1;k<=n;k++)H.push(['After S'+k,'ski_rank_s'+k]);
+  H.push(['Course time','course_display'],['Range rank','range_rank'],['Shooting rank','shooting_rank'],['Misses','misses'],['km skied','distance_km'],['km/h','ski_speed_kmh']);
+  const [t,tb]=mkTable('r'+m.id,'name',H);
+  const bg=(k)=>k<=5?'color-mix(in srgb, var(--color-ok) 45%, transparent)':k<=15?'color-mix(in srgb, var(--color-ok) 18%, transparent)':'transparent';
+  rows.slice().sort((a,b)=>a.ski_rank-b.ski_rank).forEach(r=>{const tr=document.createElement('tr');cell(tr,r.ski_rank).style.fontWeight='600';cell(tr,r.name,'l');cell(tr,r.finish_pos);
+    const f=[];for(let k=1;k<=n+1;k++)f.push('ski_rank_leg'+k);for(let k=1;k<=n;k++)f.push('ski_rank_s'+k);
+    f.forEach(k=>{const td=document.createElement('td');const s=document.createElement('span');s.className='sb-m';s.style.background=bg(+r[k]);s.textContent=String(r[k]);td.appendChild(s);tr.appendChild(td);});
+    cell(tr,r.course_display);cell(tr,r.range_rank);cell(tr,r.shooting_rank);cell(tr,r.misses);cell(tr,r.distance_km);cell(tr,r.ski_speed_kmh);tb.appendChild(tr);});
+  el.appendChild(t);
+});
+dash.draw('cardTable',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=sbRows();if(!m||!rows){sbEmpty(el);return;}
+  const n=m.shootings;const pu=m.kind==='Pursuit';
+  const H=[['Place','finish_pos'],['Skier','name','l'],['Nation','code']];if(pu)H.push(['Start','start_pos'],['+/−','places_gained']);
+  for(let k=1;k<=n;k++)H.push([m.pattern[k-1]+(k),'miss'+k]);H.push(['Misses','misses'],['Ski rank','ski_rank'],['Time','finish_display']);
+  const [t,tb]=mkTable('r'+m.id,'name',H);
+  rows.forEach(r=>{const tr=document.createElement('tr');cell(tr,r.finish_pos);cell(tr,r.name,'l');cell(tr,r.code);
+    if(pu){cell(tr,r.start_pos);const g=+r.places_gained;const td=cell(tr,g>0?'+'+g:String(g));td.className=g>0?'sb-up':g<0?'sb-dn':'';}
+    for(let k=1;k<=n;k++){const td=document.createElement('td');const s=document.createElement('span');s.className='sb-m';s.style.background=sbMissBg(+r['miss'+k]);s.textContent=String(r['miss'+k]);td.appendChild(s);tr.appendChild(td);}
+    cell(tr,r.misses).style.fontWeight='600';cell(tr,r.ski_rank);cell(tr,r.finish_display);tb.appendChild(tr);});
+  el.appendChild(t);
+});
+</script>
+
+<script>
+/* ---------- Compared with themselves ---------- */
+const sgn=(v,d,u)=>v==null?'\u2013':(v>0?'+':'')+(+v).toFixed(d)+(u||'');
+dash.draw('formLede',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=sbRows();if(!m||!rows){el.textContent='\u2014';return;}
+  const f=rows.filter(r=>r.ski_form!=null&&+r.finish_pos<=30);if(!f.length){el.textContent='Too few earlier races to compare yet.';return;}
+  const src='r'+m.id;const mk=(t,fl,row)=>{const b=document.createElement('b');b.dataset.source=src;b.dataset.field=fl;b.dataset.where='name='+encodeURIComponent(row.name);b.textContent=String(t);return b;};
+  const ski=f.slice().sort((a,b)=>b.ski_form-a.ski_form)[0], sh=f.slice().sort((a,b)=>b.shoot_form-a.shoot_form)[0], off=f.slice().sort((a,b)=>(a.ski_form+a.shoot_form/10)-(b.ski_form+b.shoot_form/10))[0];
+  el.append('Among the top 30: ',mk(ski.name,'name',ski),' skied furthest above their usual (',mk(sgn(ski.ski_form,2),'ski_form',ski),'%), ',mk(sh.name,'name',sh),' shot furthest above their usual (',mk(sgn(sh.shoot_form,1),'shoot_form',sh),' points, ',mk(sh.hit_pct,'hit_pct',sh),'% against ',mk(sh.base_hit,'base_hit',sh),'%), and ',mk(off.name,'name',off),' had the most off-form day overall.');
+});
+dash.draw('formChart',(el)=>{
+  el.replaceChildren();const m=sbMeta();const all=sbRows();if(!m||!all){sbEmpty(el);return;}
+  el.dataset.source='r'+m.id;
+  const rows=all.filter(r=>r.ski_form!=null);if(!rows.length){el.textContent='Too few earlier races to compare yet.';return;}
+  const sel=new Set(sbSelect(rows).map(r=>r.name));
+  const W=el.clientWidth||500,H=360,mg={t:20,r:16,b:40,l:44};
+  const xe=d3.max(rows,r=>Math.abs(+r.ski_form))||1, ye=d3.max(rows,r=>Math.abs(+r.shoot_form))||1;
+  const x=d3.scaleLinear().domain([-xe,xe]).nice().range([mg.l,W-mg.r]);const y=d3.scaleLinear().domain([-ye,ye]).nice().range([H-mg.b,mg.t]);
+  const svg=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Each skier\u2019s skiing speed and hit rate in this race compared with their own season average');
+  svg.append('g').attr('class','sb-ax').attr('transform','translate(0,'+(H-mg.b)+')').call(d3.axisBottom(x).ticks(Math.max(3,Math.floor(W/90))).tickFormat(v=>(v>0?'+':'')+v+'%').tickSize(-(H-mg.t-mg.b))).call(a=>a.selectAll('line').style('stroke','var(--cds-chart-grid)')).call(a=>a.select('.domain').remove());
+  svg.append('g').attr('class','sb-ax').attr('transform','translate('+mg.l+',0)').call(d3.axisLeft(y).ticks(6).tickFormat(v=>(v>0?'+':'')+v).tickSize(-(W-mg.l-mg.r))).call(a=>a.selectAll('line').style('stroke','var(--cds-chart-grid)')).call(a=>a.select('.domain').remove());
+  svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',mg.t).attr('y2',H-mg.b).style('stroke','var(--cds-chart-reference)');
+  svg.append('line').attr('x1',mg.l).attr('x2',W-mg.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-reference)');
+  const cap=(t,xx,yy,an)=>svg.append('text').attr('x',xx).attr('y',yy).attr('text-anchor',an).style('fill','var(--cds-text-secondary)').style('font-size','11px').text(t);
+  cap('Better at both',W-mg.r-4,mg.t+12,'end');cap('Worse at both',mg.l+4,H-mg.b-6,'start');
+  cap('Skiing vs usual \u2192 faster',W-mg.r,H-6,'end');cap('\u2191 hit rate vs usual (points)',mg.l+4,mg.t+12,'start');
+  const tip=sbTip(el);const jit=r=>(((+r.bib*37)%11)-5)/40;
+  const ord=rows.slice().sort((a,b)=>(sel.has(a.name)?1:0)-(sel.has(b.name)?1:0));
+  svg.append('g').selectAll('circle').data(ord).join('circle').attr('cx',r=>x(+r.ski_form)).attr('cy',r=>y(+r.shoot_form+jit(r))).attr('r',r=>sel.has(r.name)?5.5:3.5)
+    .style('fill',r=>sel.has(r.name)?dash.colors[0]:'var(--cds-chart-muted)').style('stroke','var(--color-panel)').attr('stroke-width',1).style('cursor','pointer')
+    .on('pointermove',(ev,r)=>tip.show([r.name+' ('+r.code+') \u00b7 finished '+r.finish_pos,'Skiing: '+sgn(r.rel_speed,1,'%')+' vs top 30 (usual '+sgn(r.base_speed,1,'%')+') \u2192 '+sgn(r.ski_form,1,'%'),'Hit rate: '+r.hit_pct+'% (usual '+r.base_hit+'%) \u2192 '+sgn(r.shoot_form,0)+' points','Prone '+sgn(r.prone_form,0)+' \u00b7 standing '+sgn(r.standing_form,0)+' points','Range time vs usual: '+sgn(r.range_form,1,'%')+' (positive = quicker)','Compared with '+r.other_races+' other races'],ev)).on('pointerleave',()=>tip.hide());
+  const lg=svg.append('g').style('pointer-events','none');const placed=[];
+  const hit=(a)=>placed.some(b=>a.x<b.x+b.width+2&&a.x+a.width+2>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y);
+  rows.filter(r=>sel.has(r.name)).slice(0,15).forEach(r=>{const cx=x(+r.ski_form),cy=y(+r.shoot_form+jit(r));const t=lg.append('text').style('fill','var(--color-fg)').style('font-size','11px').text(r.finish_pos+'. '+r.last);
+    let ok=false;for(const [tx,ty,an] of [[cx+7,cy+4,'start'],[cx-7,cy+4,'end'],[cx+7,cy+16,'start'],[cx+7,cy-8,'start'],[cx-7,cy+16,'end'],[cx-7,cy-8,'end']]){t.attr('x',tx).attr('y',ty).attr('text-anchor',an);const b=t.node().getBBox();if(b.x>=mg.l+2&&b.x+b.width<=W-2&&b.y>=mg.t+14&&b.y+b.height<=H-mg.b-14&&!hit(b)){placed.push(b);ok=true;break;}}if(!ok)t.remove();});
+});
+dash.draw('formTable',(el)=>{
+  el.replaceChildren();const m=sbMeta();const rows=sbRows();if(!m||!rows){sbEmpty(el);return;}
+  const [t,tb]=mkTable('r'+m.id,'name',[['Place','finish_pos'],['Skier','name','l'],['Ski vs usual','ski_form'],['Ski here','rel_speed'],['Ski usual','base_speed'],['Hit % here','hit_pct'],['Hit % usual','base_hit'],['Hit vs usual','shoot_form'],['Prone vs usual','prone_form'],['Standing vs usual','standing_form'],['Range vs usual','range_form'],['Other races','other_races']]);
+  const tone=(td,v,sc)=>{if(v==null)return;const a=Math.min(60,Math.abs(v)*sc);td.firstChild.style.background='color-mix(in srgb, var('+(v>0?'--color-ok':'--color-bad')+') '+a+'%, transparent)';};
+  rows.forEach(r=>{const tr=document.createElement('tr');cell(tr,r.finish_pos);cell(tr,r.name,'l');
+    const pill=(v,d,u,sc)=>{const td=document.createElement('td');const s=document.createElement('span');s.className='sb-m';s.textContent=sgn(v,d,u);td.appendChild(s);tr.appendChild(td);tone(td,v,sc);return td;};
+    pill(r.ski_form,2,'%',20);cell(tr,sgn(r.rel_speed,2,'%'));cell(tr,r.base_speed==null?'\u2013':sgn(r.base_speed,2,'%'));cell(tr,r.hit_pct);cell(tr,r.base_hit==null?'\u2013':r.base_hit);
+    pill(r.shoot_form,1,'',3);pill(r.prone_form,1,'',2);pill(r.standing_form,1,'',2);pill(r.range_form,2,'%',6);cell(tr,r.other_races);tb.appendChild(tr);});
+  el.appendChild(t);
+});
+</script>
+
+<p class="sb-foot">Data: IBU Competition Analysis reports and World Cup scores, biathlonresults.com. Built with Claude.</p>
+</div>
+</body>
+</html>
