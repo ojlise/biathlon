@@ -97,6 +97,11 @@ h3.sb-h{margin:0}
 html:not(.sb-nb) .nb{display:none!important}
 html.sb-nb .en{display:none!important}
 .sb-ctlrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sb-help{font-size:var(--cds-font-size-body);line-height:1.5;max-width:860px}
+.sb-help h4{margin:14px 0 4px;font-size:14px}
+.sb-help ul{margin:4px 0;padding-left:20px}
+.sb-help li{margin:3px 0}
+.sb-help p{margin:4px 0}
 </style>
 <div class="sb">
 <header id="season-head">
@@ -104,6 +109,76 @@ html.sb-nb .en{display:none!important}
 <p class="sb-lede" data-draw="lede" data-source="standings races">—</p>
 <div class="sb-ctlrow" style="margin-top:10px"><select class="dash-select sb-gender" data-draw="opts" aria-label="Women or men"><option value="Women" data-nb="Kvinner">Women</option><option value="Men" data-nb="Menn">Men</option></select><select class="dash-select sb-lang" aria-label="Language / Språk"><option value="en">English</option><option value="nb">Norsk</option></select></div>
 </header>
+
+<details class="sb-card sb-det" id="help-card" data-embeddable><summary class="sb-sum"><span class="sb-h"><span class="en">How to use this page</span><span class="nb">Slik bruker du siden</span></span></summary>
+<div class="sb-body">
+<div class="en sb-help">
+<p>This page follows the 2026/27 Biathlon World Cup race by race, using the official IBU analysis of every race. Click any heading to open or close a section.</p>
+<h4>The switches at the top</h4>
+<ul>
+<li><b>Women / Men</b> changes the whole page: standings, team sections and races.</li>
+<li><b>English / Norsk</b> changes the language. Your choice is remembered next time.</li>
+</ul>
+<h4>The season</h4>
+<ul>
+<li><b>World Cup standings:</b> overall points, races, wins and podiums, then the points from each race. Gold ★ cells are wins; · means outside the points; – means did not start. Hover over a column heading to see which race it is.</li>
+<li><b>How the points built up:</b> the current top 10’s points after each race. Hover over a line to highlight one skier and see race-by-race totals.</li>
+<li><b>Norway, France, Sweden</b> (closed at first): each team’s season. <i>Skiing vs range speed</i> places every skier by average ski rank (left = faster) and range rank (up = quicker); bigger bubbles have more points, greener bubbles more wins. <i>Every race</i> shows each result with misses in brackets. <i>Strengths and what to work on</i> sums up the season, with good values in green and weak ones in red.</li>
+</ul>
+<h4>Locations and races</h4>
+<p>Click a race on a location card, or use the race menu, to show it below. Several charts have a <b>Skiers to show</b> menu (top 10, 20, 30, a nation or everyone); changing it in one chart changes it in all of them.</p>
+<ul>
+<li><b>Position after every shooting:</b> where each skier was in the race after every shooting, with red dots for misses. Choose <i>Ski rank</i> to rank them on skiing time only.</li>
+<li><b>Range and shooting rank at every stop:</b> who was fastest on the range at each shooting. Choose range time (in to out of the range), shooting time (on the mat) or range time plus penalties.</li>
+<li><b>What if?:</b> gives each skier, one at a time, the race’s best at one thing (clean shooting, fastest range, fastest mat time, both, or fastest skiing) and shows where they would have finished. Green lines climb, red lines drop.</li>
+<li><b>Routes to victory:</b> everyone who could have won with one of those changes, and by how many seconds. “already clean” or “already best” means they already had it.</li>
+<li><b>Compared with themselves:</b> each skier against their own average from earlier races. Right = skied faster than usual; up = shot better than usual. Needs at least two earlier races.</li>
+<li><b>Skiing speed vs shooting:</b> every finisher by ski time and misses. Top-left is fast and clean.</li>
+<li><b>Misses across the field:</b> total misses at each shooting, and how many shot it clean.</li>
+<li><b>Ski ranks:</b> rank on skiing time for each loop and after each shooting, with the top 5 and top 15 shaded.</li>
+<li><b>Shooting card:</b> every skier’s misses at each shooting (P = prone, S = standing), in finishing order.</li>
+</ul>
+<h4>Tips</h4>
+<ul>
+<li>Hover over (or tap) lines, dots and cells for details.</li>
+<li>“Ski rank” and “course time” mean skiing only, without the range or penalty loops. “Range time” includes shooting.</li>
+<li>Data comes from the IBU Competition Analysis reports on biathlonresults.com, and is updated after each race weekend.</li>
+</ul>
+</div>
+<div class="nb sb-help">
+<p>Denne siden følger verdenscupen i skiskyting 2026/27 renn for renn, basert på IBUs offisielle analyse av hvert renn. Klikk på en overskrift for å åpne eller lukke en del.</p>
+<h4>Velgerne øverst</h4>
+<ul>
+<li><b>Kvinner / Menn</b> endrer hele siden: sammenlagt, lagene og rennene.</li>
+<li><b>English / Norsk</b> bytter språk. Valget huskes til neste gang.</li>
+</ul>
+<h4>Sesongen</h4>
+<ul>
+<li><b>Verdenscupen sammenlagt:</b> poeng totalt, renn, seiere og pallplasser, og deretter poengene fra hvert renn. Gull ★ er seier; · betyr utenfor poengene; – betyr ikke startet. Hold musen over en kolonneoverskrift for å se hvilket renn det er.</li>
+<li><b>Slik ble poengene samlet:</b> poengene til dagens topp 10 etter hvert renn. Hold musen over en linje for å utheve én utøver og se poengene renn for renn.</li>
+<li><b>Norge, Frankrike, Sverige</b> (lukket i starten): sesongen for hvert lag. <i>Skifart mot standplasstid</i> plasserer hver utøver etter snittplass på løpstid (til venstre = raskere) og på standplass (oppover = raskere); større bobler har flere poeng, grønnere bobler flere seiere. <i>Alle renn</i> viser hvert resultat med antall bom i parentes. <i>Styrker og hva som bør forbedres</i> oppsummerer sesongen, med gode verdier i grønt og svake i rødt.</li>
+</ul>
+<h4>Steder og renn</h4>
+<p>Klikk på et renn på stedskortene, eller bruk rennmenyen, for å vise det under. Flere diagrammer har en meny for <b>hvilke utøvere</b> som vises (topp 10, 20, 30, en nasjon eller alle); endrer du den i ett diagram, endres den i alle.</p>
+<ul>
+<li><b>Plassering etter hver skyting:</b> hvor hver utøver lå i rennet etter hver skyting, med røde prikker for bom. Velg <i>Plass på løpstid</i> for å rangere bare på skigåing.</li>
+<li><b>Plass på standplass og skyting:</b> hvem som var raskest på standplass ved hver skyting. Velg standplasstid (inn til ut), skytetid (på matta) eller standplasstid pluss straff.</li>
+<li><b>Hva om?:</b> gir hver utøver, én om gangen, rennets beste på én ting (fullt hus, raskeste standplass, raskeste skytetid, begge deler, eller raskeste løpstid) og viser hvor de ville ha endt. Grønne linjer klatrer, røde faller.</li>
+<li><b>Veier til seier:</b> alle som kunne ha vunnet med én av disse endringene, og med hvor mange sekunder. «allerede fullt hus» eller «allerede best» betyr at de allerede hadde det.</li>
+<li><b>Sammenlignet med seg selv:</b> hver utøver mot sitt eget snitt fra tidligere renn. Til høyre = gikk fortere enn vanlig; oppover = skjøt bedre enn vanlig. Krever minst to tidligere renn.</li>
+<li><b>Skifart mot skyting:</b> alle i mål etter løpstid og antall bom. Øverst til venstre er raskt og feilfritt.</li>
+<li><b>Bom i hele feltet:</b> antall bom på hver skyting, og hvor mange som skjøt feilfritt.</li>
+<li><b>Plass på løpstid:</b> plassering på ren skigåing for hver runde og etter hver skyting, med topp 5 og topp 15 markert.</li>
+<li><b>Skytekort:</b> hver utøvers bom på hver skyting (L = liggende, S = stående), i resultatrekkefølge.</li>
+</ul>
+<h4>Tips</h4>
+<ul>
+<li>Hold musen over (eller trykk på) linjer, prikker og ruter for detaljer.</li>
+<li>«Plass på løpstid» og «løpstid» gjelder bare skigåing, uten standplass og strafferunder. «Standplasstid» inkluderer skytingen.</li>
+<li>Dataene kommer fra IBUs konkurranseanalyser på biathlonresults.com, og oppdateres etter hver rennhelg.</li>
+</ul>
+</div>
+</div></details>
 
 <details class="sb-card sb-det" id="standings-card" open data-embeddable><summary class="sb-sum"><span class="sb-h"><span class="en">World Cup standings</span><span class="nb">Verdenscupen sammenlagt</span></span></summary>
 <div class="sb-body">
