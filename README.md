@@ -7,3 +7,4 @@ ski and range ranks, what-if scenarios, routes to victory and each skier compare
 - `data/` — one JSON file per race plus `races.json`, `standings.json` and `points.json`
 
 Data: IBU Competition Analysis reports and World Cup scores (biathlonresults.com).
+- `data/teamdays.json`, `data/weather.json` — team ski days and race weather, built by `scripts/team_days.py` (run it after adding a race weekend)

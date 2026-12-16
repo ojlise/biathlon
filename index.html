@@ -124,6 +124,7 @@ html.sb-nb .en{display:none!important}
 <li><b>World Cup standings:</b> overall points, races, wins and podiums, then the points from each race. Gold ★ cells are wins; · means outside the points; – means did not start. Hover over a column heading to see which race it is.</li>
 <li><b>How the points built up:</b> the current top 10’s points after each race. Hover over a line to highlight one skier and see race-by-race totals.</li>
 <li><b>Norway, France, Sweden</b> (closed at first): each team’s season. <i>Skiing vs range speed</i> places every skier by average ski rank (left = faster) and range rank (up = quicker); bigger bubbles have more points, greener bubbles more wins. <i>Every race</i> shows each result with misses in brackets. <i>Strengths and what to work on</i> sums up the season, with good values in green and weak ones in red.</li>
+<li><b>Team ski days and weather</b> (closed at first): whether a whole national team skied faster or slower than usual in the same race, which can point to a good or bad wax day, with the weather for each race.</li>
 </ul>
 <h4>Locations and races</h4>
 <p>Click a race on a location card, or use the race menu, to show it below. Several charts have a <b>Skiers to show</b> menu (top 10, 20, 30, a nation or everyone); changing it in one chart changes it in all of them.</p>
@@ -157,6 +158,7 @@ html.sb-nb .en{display:none!important}
 <li><b>Verdenscupen sammenlagt:</b> poeng totalt, renn, seiere og pallplasser, og deretter poengene fra hvert renn. Gull ★ er seier; · betyr utenfor poengene; – betyr ikke startet. Hold musen over en kolonneoverskrift for å se hvilket renn det er.</li>
 <li><b>Slik ble poengene samlet:</b> poengene til dagens topp 10 etter hvert renn. Hold musen over en linje for å utheve én utøver og se poengene renn for renn.</li>
 <li><b>Norge, Frankrike, Sverige</b> (lukket i starten): sesongen for hvert lag. <i>Skifart mot standplasstid</i> plasserer hver utøver etter snittplass på løpstid (til venstre = raskere) og på standplass (oppover = raskere); større bobler har flere poeng, grønnere bobler flere seiere. <i>Alle renn</i> viser hvert resultat med antall bom i parentes. <i>Styrker og hva som bør forbedres</i> oppsummerer sesongen, med gode verdier i grønt og svake i rødt.</li>
+<li><b>Lagdager i sporet og vær</b> (lukket i starten): om et helt landslag gikk raskere eller tregere enn vanlig i samme renn, som kan tyde på en god eller dårlig smøredag, med været for hvert renn.</li>
 </ul>
 <h4>Steder og renn</h4>
 <p>Klikk på et renn på stedskortene, eller bruk rennmenyen, for å vise det under. Flere diagrammer har en meny for <b>hvilke utøvere</b> som vises (topp 10, 20, 30, en nasjon eller alle); endrer du den i ett diagram, endres den i alle.</p>
@@ -245,6 +247,22 @@ html.sb-nb .en{display:none!important}
 <div class="sb-row"><div><h3 class="sb-h"><span class="en">Strengths and what to work on</span><span class="nb">Styrker og hva som bør forbedres</span></h3><div class="sb-s"><span class="en">Season averages. Ranks are among all finishers in each race. Strengths: ski rank 8 or better, range rank 12 or better, prone 95% or more, standing 92% or more. Work on: ski rank worse than 18, range rank worse than 30, prone under 85%, standing under 80%.</span><span class="nb">Snitt for sesongen. Plasseringene er blant alle i mål i hvert renn. Styrker: plass på løpstid 8 eller bedre, plass på standplass 12 eller bedre, liggende 95 % eller mer, stående 92 % eller mer. Bør forbedres: plass på løpstid dårligere enn 18, plass på standplass dårligere enn 30, liggende under 85 %, stående under 80 %.</span></div></div></div>
 <div class="sb-tw" data-draw="natTable" data-nation="SWE" data-source="nat">—</div>
 </section>
+</div></details>
+
+<details class="sb-det sb-grp" id="teamdays-group"><summary class="sb-sum"><span class="sb-h2"><span class="en">Team ski days and weather</span><span class="nb">Lagdager i sporet og vær</span></span></summary>
+<div class="sb-body">
+<p class="sb-s" data-draw="teamLede" data-source="teamdays" style="font-size:var(--cds-font-size-body);max-width:860px">—</p>
+<details class="sb-card sb-det" id="teamheat-card" open data-embeddable><summary class="sb-sum"><span class="sb-h"><span class="en">Did the whole team ski well or badly?</span><span class="nb">Gikk hele laget bra eller dårlig?</span></span></summary>
+<div class="sb-body">
+<div class="sb-row"><div><div class="sb-s"><span class="en">Each cell is a nation’s average ski speed in one race compared with each skier’s own normal level this season (course time only, so shooting and penalty loops don’t count). Red is slower than usual, blue is faster. The small figure is how many of the team’s starters were slower than their normal. When nearly the whole team is off together, a wax or ski choice is a likely cause; one or two slow skiers is usually just a bad day. Sprints and individuals only, nations with 3 or more starters. Hover for each skier.</span><span class="nb">Hver rute er et lands snittfart i ett renn sammenlignet med hver utøvers eget vanlige nivå denne sesongen (bare løpstid, så skyting og strafferunder teller ikke). Rødt er tregere enn vanlig, blått raskere. Det lille tallet er hvor mange av lagets startende som var tregere enn vanlig. Når nesten hele laget bommer samtidig, er smøring eller skivalg en sannsynlig årsak; én eller to trege utøvere er som regel bare en dårlig dag. Bare sprint og normaldistanse, land med 3 eller flere startende. Hold musen over for hver utøver.</span></div></div></div>
+<div class="sb-legend" style="margin-bottom:8px"><span><span class="sb-sw" style="background:color-mix(in srgb, var(--color-bad) 70%, transparent)"></span><span class="en">team slower than usual</span><span class="nb">laget tregere enn vanlig</span></span><span><span class="sb-sw" style="background:color-mix(in srgb, var(--c0) 70%, transparent)"></span><span class="en">team faster than usual</span><span class="nb">laget raskere enn vanlig</span></span><span><span class="sb-sw" style="box-shadow:inset 0 0 0 2px var(--color-fg)"></span><span class="en">team day: 75% or more of the team off the same way, by 0.8% or more</span><span class="nb">lagdag: 75 % eller mer av laget i samme retning, med 0,8 % eller mer</span></span></div>
+<div class="sb-chart" data-draw="teamHeat" data-source="teamdays" style="min-height:120px">—</div>
+</div></details>
+<details class="sb-card sb-det" id="teamwx-card" open data-embeddable style="margin-top:var(--cds-gap-lg)"><summary class="sb-sum"><span class="sb-h"><span class="en">Weather and team days, race by race</span><span class="nb">Vær og lagdager, renn for renn</span></span></summary>
+<div class="sb-body">
+<div class="sb-row"><div><div class="sb-s"><span class="en">Weather at the start, from each race’s IBU Competition Data Summary. <i>Team clustering</i> is how much more the nations differed from each other than if skiers were put in teams at random (1.0 = no more than chance; p is the chance of a value this high by luck). <i>Start-order effect</i> is how much the snow sped up or slowed down between early and late starters. Wax is hardest to get right near 0 °C in wet snow and when the weather changes during the race.</span><span class="nb">Været ved start, fra IBUs Competition Data Summary for hvert renn. <i>Lagsamling</i> viser hvor mye mer landene skilte seg fra hverandre enn om utøverne var satt på lag tilfeldig (1,0 = ikke mer enn tilfeldig; p er sjansen for en så høy verdi ved flaks). <i>Startrekkefølge-effekt</i> er hvor mye raskere eller tregere sporet ble fra de første til de siste startende. Smøring er vanskeligst rundt 0 °C i våt snø og når været endrer seg under rennet.</span></div></div></div>
+<div class="sb-tw" data-draw="teamWx" data-source="teamdays races">—</div>
+</div></details>
 </div></details>
 
 <details class="sb-det sb-grp" id="races-group" open><summary class="sb-sum"><span class="sb-h2"><span class="en">Locations and races</span><span class="nb">Steder og renn</span></span></summary>
@@ -874,5 +892,85 @@ document.querySelectorAll('details.sb-det').forEach(d=>d.addEventListener('toggl
 
 <p class="sb-foot"><span class="en">Data: IBU Competition Analysis reports and World Cup scores, biathlonresults.com. Built with Claude.</span><span class="nb">Data: IBUs konkurranseanalyser og verdenscupresultater, biathlonresults.com. Laget med Claude.</span></p>
 </div>
+
+<script>
+window.SB_WX_NB={'Overcast':'Overskyet','Light snow':'Lett snø','Snow':'Snø','Heavy snow':'Kraftig snø','Sunny':'Sol','Clear':'Klart','Light rain':'Lett regn','Rain':'Regn','Partly cloudy':'Delvis skyet','Cloudy':'Skyet','Fog':'Tåke','Hard packed variable':'Hardpakket variabel'};
+window.sbWx=(arr)=>(arr||[]).map(w=>S.lang==='nb'?(SB_WX_NB[w]||w):w).join(' → ');
+const sbNum=(v,d)=>{const r=+v.toFixed(d);const t=(r>0?'+':r<0?'−':'')+Math.abs(r).toFixed(d);return S.lang==='nb'?t.replace('.',','):t;};
+const sbTD=(c)=>c.n>0&&((c.mean>0.8&&c.slow/c.n>=0.75)||(c.mean<-0.8&&c.slow/c.n<=0.25));
+dash.draw('teamLede',(el)=>{
+  const t=dash.data('teamdays'),rc=dash.data('races');
+  if(t.status!=='ok'||rc.status!=='ok'){el.textContent=t.status==='error'?L('The team data could not be loaded.','Lagdataene kunne ikke lastes.'):'—';return;}
+  const sm=t.data.summary[S.gender];if(!sm){el.textContent='—';return;}
+  const meta=new Map(rc.data.map(r=>[r.id,r]));
+  const cells=t.data.cells.filter(c=>c.gender===S.gender);
+  const worst=cells.filter(c=>c.slow===c.n).sort((a,b)=>b.mean-a.mean)[0]||cells.slice().sort((a,b)=>b.mean-a.mean)[0];
+  const rs=t.data.races.filter(r=>r.gender===S.gender).sort((a,b)=>b.ratio-a.ratio);const top=rs[0],low=rs[rs.length-1];
+  const nm=(id)=>meta.get(id)?meta.get(id).location+' '+sbKind(meta.get(id).kind):id;
+  const pct=(p)=>p<0.001?'< 0,001'.replace(',',S.lang==='nb'?',':'.'):String(p).replace('.',S.lang==='nb'?',':'.');
+  const hr=t.data.summary.humidity_r;
+  el.textContent=S.lang==='nb'
+    ?`Over ${sm.races} sprinter og normaldistanser gikk lagene fort eller tregt samtidig ${String(sm.ratio).replace('.',',')} ganger så mye som ved tilfeldighet (p = ${pct(sm.p)}), så lagdager finnes, men de er små: oftest 1–2 % mot omtrent ${String(sm.noise_sd).replace('.',',')} % i vanlig dag-til-dag-variasjon for én utøver. Tydeligst: ${worst.nat} i ${nm(worst.race)}, der ${worst.slow} av ${worst.n} var tregere enn vanlig (${sbNum(worst.mean,1)} %). Mest lagsamling var det i ${nm(top.race)} (${sbWx(top.weather).toLowerCase()}, ${top.humidity} % luftfuktighet), minst i ${nm(low.race)} (${sbWx(low.weather).toLowerCase()}, ${low.humidity} %).`+(hr!=null?` Over alle ${t.data.summary.n_races} rennene henger lagsamlingen mer sammen med luftfuktighet (r = ${String(hr).replace('.',',')}) enn med lufttemperatur (r = ${String(t.data.summary.air_r).replace('.',',')}), men det er for få renn til å si sikkert.`:'')
+    :`Across ${sm.races} sprints and individuals, teams were fast or slow together ${sm.ratio}× as much as chance would give (p = ${pct(sm.p)}), so team days are real but small: usually 1–2%, against about ${sm.noise_sd}% of normal day-to-day variation for one skier. Clearest case: ${worst.nat} in the ${nm(worst.race)}, where ${worst.slow} of ${worst.n} were slower than usual (${sbNum(worst.mean,1)}%). Teams clustered most in the ${nm(top.race)} (${sbWx(top.weather).toLowerCase()}, ${top.humidity}% humidity) and least in the ${nm(low.race)} (${sbWx(low.weather).toLowerCase()}, ${low.humidity}%).`+(hr!=null?` Across all ${t.data.summary.n_races} races, clustering goes with humidity (r = ${hr}) more than with air temperature (r = ${t.data.summary.air_r}), but there are too few races yet to be sure.`:'');
+});
+dash.draw('teamHeat',(el)=>{
+  el.replaceChildren();
+  const t=dash.data('teamdays'),rc=dash.data('races');
+  if(t.status!=='ok'||rc.status!=='ok'){el.textContent=t.status==='error'?L('The team data could not be loaded.','Lagdataene kunne ikke lastes.'):'—';return;}
+  const meta=new Map(rc.data.map(r=>[r.id,r]));
+  const cells=t.data.cells.filter(c=>c.gender===S.gender);
+  const rids=[...new Set(cells.map(c=>c.race))].sort();
+  const byNat=d3.group(cells,c=>c.nat);
+  const nats=[...byNat.keys()].filter(n=>byNat.get(n).length>=2).sort((a,b)=>d3.sum(byNat.get(b),c=>c.n)-d3.sum(byNat.get(a),c=>c.n)||a.localeCompare(b));
+  const tip=sbTip(el);
+  const tw=document.createElement('div');tw.style.overflowX='auto';el.appendChild(tw);
+  const tb=document.createElement('table');tb.className='sb-t';tb.style.borderCollapse='separate';tb.style.borderSpacing='2px';tw.appendChild(tb);
+  const hr=tb.createTHead().insertRow();const th=(x,cls)=>{const c=document.createElement('th');c.textContent=x;if(cls)c.className=cls;hr.appendChild(c);return c;};
+  th(L('Nation','Nasjon'),'l');rids.forEach(id=>{const m=meta.get(id);const c=th(sbAbbr(m));c.title=sbLabel(m)+', '+m.location+', '+m.date;});
+  const body=tb.createTBody();
+  const col=(v)=>{const a=Math.min(Math.abs(v)/2,1);return 'color-mix(in srgb, '+(v>0?'var(--color-bad)':'var(--c0)')+' '+Math.round(8+a*72)+'%, transparent)';};
+  nats.forEach(n=>{const tr=body.insertRow();const a=tr.insertCell();a.className='l';a.textContent=n;a.style.fontWeight='600';a.style.borderBottom='none';
+    rids.forEach(id=>{const td=tr.insertCell();td.style.borderBottom='none';td.style.borderRadius='4px';td.style.padding='4px 6px';td.style.minWidth='64px';
+      const c=cells.find(x=>x.nat===n&&x.race===id);
+      if(!c){td.textContent='–';td.style.color='var(--color-fg-muted)';return;}
+      td.style.background=col(c.mean);if(sbTD(c))td.style.boxShadow='inset 0 0 0 2px var(--color-fg)';
+      td.dataset.source='teamdays';td.dataset.field='mean';td.dataset.where=enc({race:id,nat:n});
+      const v=document.createElement('div');v.textContent=sbNum(c.mean,1)+' %'.trim();v.style.fontWeight=Math.abs(c.mean)>=1?'600':'400';
+      const k=document.createElement('div');k.textContent=c.slow+'/'+c.n;k.style.fontSize='11px';k.style.opacity='.75';td.append(v,k);
+      td.addEventListener('pointermove',(ev)=>{const m=meta.get(id);tip.show([n+' · '+sbLabel(m)+', '+m.location,L(c.slow+' of '+c.n+' slower than their normal · team '+sbNum(c.mean,1)+'%',c.slow+' av '+c.n+' tregere enn vanlig · laget '+sbNum(c.mean,1)+' %'),...c.skiers.slice().sort((a,b)=>b.resid-a.resid).map(s=>s.name+' ('+L('bib ','startnr. ')+s.bib+'): '+sbNum(s.resid,1)+' %')],ev);});
+      td.addEventListener('pointerleave',()=>tip.hide());
+    });});
+  if(!nats.length)el.textContent=L('Not enough races yet.','Ikke nok renn ennå.');
+});
+dash.draw('teamWx',(el)=>{
+  el.replaceChildren();
+  const t=dash.data('teamdays'),rc=dash.data('races');
+  if(t.status!=='ok'||rc.status!=='ok'){el.textContent=t.status==='error'?L('The weather data could not be loaded.','Værdataene kunne ikke lastes.'):'—';return;}
+  const meta=new Map(rc.data.map(r=>[r.id,r]));
+  const rows=t.data.races.filter(r=>r.gender===S.gender).sort((a,b)=>a.race<b.race?-1:1);
+  const tb=document.createElement('table');tb.className='sb-t';el.appendChild(tb);
+  const hr=tb.createTHead().insertRow();
+  [[L('Race','Renn'),'l'],[L('Weather','Vær'),'l'],[L('Air °C','Luft °C')],[L('Snow °C','Snø °C')],[L('Humidity','Luftfuktighet')],[L('Start-order effect','Startrekkefølge-effekt')],[L('Team clustering','Lagsamling')],[L('Team slow days','Trege lagdager')],[L('Team fast days','Raske lagdager')],['']].forEach(([x,cls])=>{const c=document.createElement('th');c.textContent=x;if(cls)c.className=cls;hr.appendChild(c);});
+  const maxR=d3.max(rows,r=>r.ratio)||1;
+  const body=tb.createTBody();
+  rows.forEach(r=>{const m=meta.get(r.race);const tr=body.insertRow();
+    const add=(v,cls)=>{const td=tr.insertCell();if(cls)td.className=cls;td.textContent=v;return td;};
+    add(sbAbbr(m)+' · '+m.date.slice(5).split('-').reverse().join('.'),'l').title=sbLabel(m)+', '+m.location;
+    add(sbWx(r.weather)||'–','l');
+    const dec=(v)=>v==null?'–':(v<0?'−':'')+String(Math.abs(v).toFixed(1)).replace('.',S.lang==='nb'?',':'.');
+    add(r.air_start==null?'–':dec(r.air_start)+(r.air_end!=null&&Math.abs(r.air_end-r.air_start)>=0.5?' → '+dec(r.air_end):''));
+    add(dec(r.snow_start));add(r.humidity==null?'–':r.humidity+' %');
+    add(String(r.drift.toFixed(1)).replace('.',S.lang==='nb'?',':'.')+' %');
+    const c=add('');const bar=document.createElement('span');bar.style.cssText='display:inline-block;height:8px;border-radius:2px;margin-right:6px;vertical-align:0;background:var(--c1);width:'+Math.round(40*r.ratio/maxR)+'px';
+    c.append(bar,String(r.ratio.toFixed(2)).replace('.',S.lang==='nb'?',':'.')+' (p '+String(r.p).replace('.',S.lang==='nb'?',':'.')+')');c.style.textAlign='left';if(r.p<0.05)c.style.fontWeight='600';
+    const tc=t.data.cells.filter(x=>x.race===r.race);
+    const sl=tc.filter(x=>sbTD(x)&&x.mean>0).map(x=>x.nat),fs=tc.filter(x=>sbTD(x)&&x.mean<0).map(x=>x.nat);
+    const a1=add(sl.join(', ')||'–');a1.className='l';a1.style.whiteSpace='normal';a1.style.color=sl.length?'var(--color-bad)':'var(--color-fg-muted)';
+    const a2=add(fs.join(', ')||'–');a2.className='l';a2.style.whiteSpace='normal';a2.style.color=fs.length?'var(--c0)':'var(--color-fg-muted)';
+    const lk=add('');if(r.report){const a=document.createElement('a');a.href=r.report;a.target='_blank';a.rel='noopener';a.textContent=L('IBU report','IBU-rapport');a.style.color='var(--color-fg-muted)';lk.appendChild(a);}
+  });
+  if(!rows.length)el.textContent=L('Not enough races yet.','Ikke nok renn ennå.');
+});
+</script>
 </body>
 </html>

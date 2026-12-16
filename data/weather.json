@@ -1,0 +1,231 @@
+{
+ "20261126_m_in": {
+  "start": "17:15",
+  "weather": [
+   "Overcast",
+   "Light snow"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.7,
+  "snow_end": -0.7,
+  "air_start": -4.0,
+  "air_end": -3.9,
+  "humidity": 80,
+  "wind": "NW / 2.2 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP01/SMIN/C82_v1.pdf"
+ },
+ "20261127_w_in": {
+  "start": "17:15",
+  "weather": [
+   "Overcast",
+   "Light snow"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.5,
+  "snow_end": -0.5,
+  "air_start": -2.5,
+  "air_end": -2.3,
+  "humidity": 84,
+  "wind": "W / 1.9 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP01/SWIN/C82_v1.pdf"
+ },
+ "20261129_m_sp": {
+  "start": "14:00",
+  "weather": [
+   "Light snow"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.2,
+  "snow_end": -0.2,
+  "air_start": 0.3,
+  "air_end": 0.2,
+  "humidity": 87,
+  "wind": "SW / 0.7 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP01/SMSP/C82_v1.pdf"
+ },
+ "20261129_w_sp": {
+  "start": "17:15",
+  "weather": [
+   "Light snow",
+   "Overcast"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.2,
+  "snow_end": -0.1,
+  "air_start": 0.3,
+  "air_end": 0.1,
+  "humidity": 86,
+  "wind": "SW / 1.1 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP01/SWSP/C82_v1.pdf"
+ },
+ "20261204_m_sp": {
+  "start": "14:15",
+  "weather": [
+   "Sunny"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": 0.0,
+  "snow_end": 0.0,
+  "air_start": 3.2,
+  "air_end": 2.8,
+  "humidity": 56,
+  "wind": "SW / 0.9 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP02/SMSP/C82_v1.pdf"
+ },
+ "20261204_w_sp": {
+  "start": "11:25",
+  "weather": [
+   "Sunny"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": 0.0,
+  "snow_end": 0.0,
+  "air_start": 1.0,
+  "air_end": 2.2,
+  "humidity": 64,
+  "wind": "W / 0.4 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP02/SWSP/C82_v1.pdf"
+ },
+ "20261205_m_pu": {
+  "start": "14:30",
+  "weather": [
+   "Sunny"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": 0.0,
+  "snow_end": 0.0,
+  "air_start": 2.1,
+  "air_end": 2.4,
+  "humidity": 58,
+  "wind": "SW / 0.6 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP02/SMPU/C82_v1.pdf"
+ },
+ "20261205_w_pu": {
+  "start": "12:15",
+  "weather": [
+   "Sunny"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": 0.0,
+  "snow_end": 0.0,
+  "air_start": 0.0,
+  "air_end": 1.1,
+  "humidity": 64,
+  "wind": "W / 0.4 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP02/SWPU/C82_v1.pdf"
+ },
+ "20261210_w_sp": {
+  "start": "14:15",
+  "weather": [
+   "Light rain"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.2,
+  "snow_end": -0.2,
+  "air_start": 4.5,
+  "air_end": 4.0,
+  "humidity": 88,
+  "wind": "W / 0.7 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP03/SWSP/C82_v1.pdf"
+ },
+ "20261211_m_sp": {
+  "start": "14:15",
+  "weather": [
+   "Light rain",
+   "Overcast"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.1,
+  "snow_end": -0.2,
+  "air_start": 3.8,
+  "air_end": 3.1,
+  "humidity": 86,
+  "wind": "NW / 0.4 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP03/SMSP/C82_v1.pdf"
+ },
+ "20261212_m_pu": {
+  "start": "14:45",
+  "weather": [
+   "Partly cloudy"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -1.5,
+  "snow_end": -1.5,
+  "air_start": -1.0,
+  "air_end": -1.2,
+  "humidity": 86,
+  "wind": "W / 0.3 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP03/SMPU/C82_v1.pdf"
+ },
+ "20261212_w_pu": {
+  "start": "12:15",
+  "weather": [
+   "Sunny",
+   "Partly cloudy"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -1.5,
+  "snow_end": -1.5,
+  "air_start": -1.8,
+  "air_end": -1.9,
+  "humidity": 86,
+  "wind": "NW / 0.7 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP03/SWPU/C82_v1.pdf"
+ },
+ "20261213_m_ma": {
+  "start": "14:45",
+  "weather": [
+   "Light rain"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.2,
+  "snow_end": -0.2,
+  "air_start": 3.3,
+  "air_end": 2.6,
+  "humidity": 85,
+  "wind": "NE / 0.2 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP03/SMMS/C82_v1.pdf"
+ },
+ "20261213_w_ma": {
+  "start": "12:15",
+  "weather": [
+   "Overcast"
+  ],
+  "snow_condition": [
+   "Hard packed variable"
+  ],
+  "snow_start": -0.1,
+  "snow_end": -0.1,
+  "air_start": 2.6,
+  "air_end": 3.2,
+  "humidity": 78,
+  "wind": "NE / 0.6 m/s",
+  "report": "https://ibu.blob.core.windows.net/docs/2627/BT/SWRL/CP03/SWMS/C82_v1.pdf"
+ }
+}
